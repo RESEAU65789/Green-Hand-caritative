@@ -8,7 +8,7 @@ import {
 } from '../types/greenland';
 
 /**
- * FICHIER CENTRAL DE CONTENU — GREENLAND (Œuvres caritatives)
+ * FICHIER CENTRAL DE CONTENU — Green Hand Œuvre Caritative
  */
 
 export const FIELD_MEDIA = {
@@ -33,15 +33,15 @@ export const FIELD_MEDIA = {
 } as const;
 
 export const SITE_IDENTITY = {
-  brandName: 'GREENLAND',
+  brandName: 'Green Hand Œuvre Caritative',
   subtitle: 'Œuvres caritatives, solidarité et soutien à l’éducation',
   heroHeadline: 'Chaque sourire d’enfant est une promesse d’avenir',
   heroLead:
-    'Au cours de ce mois, GREENLAND a visité quelque douze établissements scolaires et structures d’accueil, notamment à Basse, Bafoussam et Souza, pour aller directement à la rencontre des enfants.',
+    'Green Hand Œuvre Caritative agit avec cœur pour la solidarité, le soutien à l’éducation et l’épanouissement des enfants, en allant directement à la rencontre des écoles et des structures d’accueil.',
   missionStatement:
     'Rencontrer les élèves, saluer les équipes éducatives et partager des instants d’attention et de joie fraternelle : telle est la portée humaine qui anime chacune de nos visites.',
   independenceNote:
-    'Site institutionnel consacré exclusivement aux œuvres caritatives, aux actions sociales et aux initiatives éducatives de GREENLAND.',
+    'Site institutionnel consacré exclusivement aux œuvres caritatives, aux actions sociales et aux initiatives éducatives de Green Hand Œuvre Caritative.',
 } as const;
 
 export const REACH_SUMMARY = {
@@ -53,7 +53,7 @@ export const REACH_SUMMARY = {
 export const ABOUT_CONTENT = {
   visionTitle: 'Être présents là où le cœur et l’école se rencontrent',
   visionBody:
-    'Derrière chaque action de GREENLAND se trouvent des visages, des poignées de main chaleureuses et l’émotion sincère d’enfants qui se sentent entourés et encouragés. Notre démarche repose sur la rencontre directe : venir écouter, partager un moment de joie avec les élèves et témoigner notre attachement à l’éducation.',
+    'Derrière chaque action de Green Hand Œuvre Caritative se trouvent des visages, des poignées de main chaleureuses et l’émotion sincère d’enfants qui se sentent entourés et encouragés. Notre démarche repose sur la rencontre directe : venir écouter, partager un moment de joie avec les élèves et témoigner notre attachement à l’éducation.',
   editorialQuote:
     'Que votre passage dans notre école soit agréable et rempli de belles émotions.',
   values: [
@@ -510,11 +510,11 @@ export const GALLERY_SLOTS: GalleryItem[] = [
 ];
 
 export const OFFICIAL_CONTACT: OfficialContactInfo = {
-  organizationName: 'GREENLAND — Œuvres caritatives',
+  organizationName: 'Green Hand Œuvre Caritative',
   addressLabel: 'Adresse officielle du siège à compléter ultérieurement',
   email: '',
   phone: '',
   hoursLabel: 'Horaires de permanence à préciser ultérieurement',
   socialNote:
-    'Les liens vers les canaux de communication officiels de GREENLAND seront ajoutés dès leur validation.',
+    'Les liens vers les canaux de communication officiels de Green Hand Œuvre Caritative seront ajoutés dès leur validation.',
 };

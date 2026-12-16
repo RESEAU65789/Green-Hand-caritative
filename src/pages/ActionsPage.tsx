@@ -47,7 +47,7 @@ export function ActionsPage({ onNavigate }: ActionsPageProps) {
           Nos actions caritatives
         </h1>
         <p className="text-base leading-relaxed text-[#5C564E] sm:text-lg">
-          Découvrez comment GREENLAND agit directement auprès des établissements scolaires, des structures d’accueil et des élèves par des visites fraternelles et des remises solidaires.
+          Découvrez comment Green Hand Œuvre Caritative agit directement auprès des établissements scolaires, des structures d’accueil et des élèves par des visites fraternelles et des remises solidaires.
         </p>
       </header>
 
@@ -60,13 +60,20 @@ export function ActionsPage({ onNavigate }: ActionsPageProps) {
               type="button"
               onClick={() => setSelectedCategory(tab.id)}
               aria-pressed={isActive}
-              className={`min-h-[40px] rounded-md px-3.5 py-2 text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-150 ${
+              className={`relative min-h-[40px] rounded-md px-4 py-2 text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-200 ${
                 isActive
-                  ? 'bg-[#0F4C29] text-[#FDFBF7]'
-                  : 'border border-[#E5DDD0] bg-white text-[#5C564E] hover:border-[#0F4C29] hover:text-[#1A1816]'
+                  ? 'text-[#FDFBF7]'
+                  : 'border border-[#E5DDD0] bg-white text-[#5C564E] hover:border-[#0F4C29] hover:text-[#0F4C29]'
               }`}
             >
-              {tab.label}
+              {isActive && (
+                <motion.span
+                  layoutId="actions-filter-pill"
+                  transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                  className="absolute inset-0 rounded-md bg-gradient-to-r from-[#0F4C29] to-[#1A6B3C] shadow-xs"
+                />
+              )}
+              <span className="relative z-10">{tab.label}</span>
             </button>
           );
         })}
@@ -76,10 +83,12 @@ export function ActionsPage({ onNavigate }: ActionsPageProps) {
         {visibleActions.map((action, idx) => (
           <motion.article
             key={action.id}
+            layout
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.3, delay: idx * 0.04 }}
-            className="grid grid-cols-1 items-center gap-8 rounded-xl border border-[#E5DDD0] bg-white p-6 shadow-xs transition-shadow duration-200 hover:shadow-md sm:p-8 lg:grid-cols-12"
+            whileHover={{ y: -3 }}
+            transition={{ duration: 0.3, delay: idx * 0.03, ease: [0.16, 1, 0.3, 1] }}
+            className="grid grid-cols-1 items-center gap-8 rounded-xl border border-[#E5DDD0] bg-gradient-to-br from-white via-[#FDFBF7] to-[#F5F9F6] p-6 shadow-xs transition-all duration-300 hover:border-[#0F4C29]/35 hover:shadow-md sm:p-8 lg:grid-cols-12"
           >
             <div className="lg:col-span-5">
               <MediaFrame
@@ -115,23 +124,25 @@ export function ActionsPage({ onNavigate }: ActionsPageProps) {
         ))}
       </div>
 
-      <section className="mt-14 border border-[#E5DDD0] bg-[#F6F0E6] p-7 sm:flex sm:items-center sm:justify-between sm:gap-8">
+      <section className="mt-14 rounded-xl border border-[#E5DDD0] bg-gradient-to-r from-[#F6F0E6] via-[#FBF8F1] to-[#ECF4EF] p-7 sm:flex sm:items-center sm:justify-between sm:gap-8">
         <div className="space-y-1.5">
           <h2 className="font-serif text-2xl font-medium text-[#1A1816]">
             Partager un élan de solidarité avec nous
           </h2>
           <p className="max-w-2xl text-sm leading-relaxed text-[#5C564E]">
-            Pour poser une question ou échanger avec l’équipe de GREENLAND au sujet de nos initiatives éducatives et sociales, écrivez-nous directement.
+            Pour poser une question ou échanger avec l’équipe de Green Hand Œuvre Caritative au sujet de nos initiatives éducatives et sociales, écrivez-nous directement.
           </p>
         </div>
-        <button
+        <motion.button
           type="button"
+          whileHover={{ y: -2 }}
+          whileTap={{ scale: 0.98 }}
           onClick={() => onNavigate('contact')}
-          className="mt-4 inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-md bg-[#0F4C29] px-5 py-2.5 text-sm font-medium text-[#FDFBF7] transition-colors hover:bg-[#166534] sm:mt-0"
+          className="mt-4 inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-md bg-gradient-to-r from-[#0F4C29] to-[#1A6B3C] px-5 py-2.5 text-sm font-medium text-[#FDFBF7] shadow-xs transition-all hover:from-[#145C32] hover:to-[#22854B] hover:shadow-md sm:mt-0"
         >
           <span>Nous contacter</span>
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
-        </button>
+        </motion.button>
       </section>
     </div>
   );

@@ -1,12 +1,11 @@
 import { useState } from 'react';
-import { motion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
 import { ArrowRight, ChevronLeft, ChevronRight, Heart, MapPin, Play, Users, X } from 'lucide-react';
 import { GalleryItem, PageId } from '../types/greenland';
 import {
   ABOUT_CONTENT,
   FIELD_MEDIA,
   GALLERY_SLOTS,
-  REACH_SUMMARY,
   SCHOOLS_DIRECTORY,
   SITE_IDENTITY,
 } from '../data/greenlandContent';
@@ -35,32 +34,36 @@ export function HomePage({ onNavigate }: HomePageProps) {
   return (
     <div>
       {/* Section 1: Full-Bleed Emerald Green Hero with Children & Green Hand Staff Background */}
-      <section className="relative flex min-h-[540px] items-center overflow-hidden bg-[#0F4C29] text-[#FDFBF7] lg:min-h-[620px]">
+      <section className="relative flex min-h-[540px] items-center overflow-hidden bg-gradient-to-br from-[#072413] via-[#0F4C29] to-[#1A6B3C] text-[#FDFBF7] lg:min-h-[620px]">
         <div className="absolute inset-0">
           <img
             src={FIELD_MEDIA.classroomVolunteerSmile}
             alt="Enfants souriants en salle de classe aux côtés d’un membre de l’équipe Green Hand"
             referrerPolicy="no-referrer"
-            className="h-full w-full object-cover object-top"
+            className="h-full w-full object-cover object-[75%_top] sm:object-top"
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-r from-[#082916]/95 via-[#0F4C29]/75 to-[#0F4C29]/20"
+            className="absolute inset-0 bg-gradient-to-r from-[#072413]/95 via-[#0F4C29]/75 to-[#166534]/20"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(253,230,138,0.16),transparent_55%)]"
           />
         </div>
 
         <div className="relative mx-auto w-full max-w-6xl px-6 py-20 lg:py-28">
           <motion.div
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
             className="max-w-2xl space-y-6"
           >
             <p className="text-xs font-medium tracking-wider text-[#FDE68A] uppercase">
-              Œuvres caritatives · Basse · Bafoussam · Souza
+              Green Hand Œuvre Caritative · Solidarité &amp; Éducation
             </p>
 
-            <h1 className="font-serif text-4xl leading-[1.06] font-medium tracking-tight text-[#FDFBF7] sm:text-5xl lg:text-[3.75rem]">
+            <h1 className="font-serif text-4xl leading-[1.08] font-semibold tracking-tight text-[#FDFBF7] sm:text-5xl lg:text-[3.75rem]">
               {SITE_IDENTITY.heroHeadline}
             </h1>
 
@@ -69,58 +72,76 @@ export function HomePage({ onNavigate }: HomePageProps) {
             </p>
 
             <div className="flex flex-wrap items-center gap-4 pt-2">
-              <button
+              <motion.button
                 type="button"
+                whileHover={{ y: -2, scale: 1.01 }}
+                whileTap={{ scale: 0.98 }}
+                transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
                 onClick={() => scrollToSection('portee-actions')}
-                className="inline-flex min-h-[46px] items-center gap-2 rounded-lg bg-[#FDFBF7] px-5 py-2.5 text-sm font-medium text-[#0F4C29] shadow-sm transition-colors hover:bg-[#FDE68A] whitespace-nowrap shrink-0"
+                className="inline-flex min-h-[46px] items-center gap-2 rounded-lg bg-gradient-to-r from-[#FDFBF7] to-[#FEF3C7] px-5 py-2.5 text-sm font-semibold text-[#0F4C29] shadow-md transition-shadow hover:shadow-lg whitespace-nowrap shrink-0"
               >
                 <span>Découvrir nos actions</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </button>
+              </motion.button>
 
-              <button
+              <motion.button
                 type="button"
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.98 }}
+                transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
                 onClick={() => scrollToSection('video-terrain')}
-                className="inline-flex min-h-[46px] items-center gap-2.5 rounded-lg border border-[#FDFBF7]/45 bg-[#0A2E19]/45 px-5 py-2.5 text-sm font-medium text-[#FDFBF7] backdrop-blur-xs transition-colors hover:border-[#FDFBF7] hover:bg-[#0A2E19]/70 whitespace-nowrap shrink-0"
+                className="inline-flex min-h-[46px] items-center gap-2.5 rounded-lg border border-[#FDFBF7]/45 bg-gradient-to-r from-[#0A2E19]/60 to-[#14532D]/45 px-5 py-2.5 text-sm font-medium text-[#FDFBF7] backdrop-blur-xs transition-colors hover:border-[#FDE68A] whitespace-nowrap shrink-0"
               >
-                <Play className="h-4 w-4 fill-current" aria-hidden="true" />
+                <Play className="h-4 w-4 fill-current text-[#FDE68A]" aria-hidden="true" />
                 <span>Voir les vidéos terrain</span>
-              </button>
+              </motion.button>
             </div>
           </motion.div>
         </div>
       </section>
 
-      {/* Section 2: Monthly Scope Strip */}
-      <section className="border-b border-[#E5DDD0] bg-[#F6F0E6]">
+      {/* Section 2: Core Charitable Pillars */}
+      <section className="border-b border-[#E5DDD0] bg-gradient-to-r from-[#F6F0E6] via-[#FBF8F1] to-[#EEF5F0]">
         <div className="mx-auto grid max-w-6xl grid-cols-1 divide-y divide-[#E5DDD0] px-6 md:grid-cols-3 md:divide-x md:divide-y-0">
-          <div className="py-8 md:pr-8">
-            <p className="text-xs font-medium text-[#B45309] uppercase">Tournée du mois</p>
-            <p className="mt-2 font-serif text-3xl font-medium text-[#0F4C29] tabular-nums">
-              Quelque 12 établissements
+          <motion.div
+            whileHover={{ y: -2 }}
+            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            className="py-8 md:pr-8"
+          >
+            <p className="text-xs font-medium text-[#B45309] uppercase">Engagement humain</p>
+            <p className="mt-2 bg-gradient-to-r from-[#0B3B20] to-[#1D7845] bg-clip-text font-serif text-3xl font-semibold text-transparent">
+              Proximité &amp; Écoute
             </p>
             <p className="mt-1.5 text-sm leading-relaxed text-[#5C564E]">
-              Écoles publiques, établissements bilingues, collèges, CETIC et structures d’accueil visités ce mois-ci.
+              Des rencontres directes et chaleureuses auprès des enfants, des enseignants et des équipes éducatives.
             </p>
-          </div>
-          <div className="py-8 md:px-8">
-            <p className="text-xs font-medium text-[#B45309] uppercase">Localités parcourues</p>
-            <p className="mt-2 font-serif text-3xl font-medium text-[#1A1816]">
-              {REACH_SUMMARY.featuredRegions}
-            </p>
-            <p className="mt-1.5 text-sm leading-relaxed text-[#5C564E]">
-              Une présence fraternelle auprès des communautés éducatives et des familles sur le terrain.
-            </p>
-          </div>
-          <div className="py-8 md:pl-8">
-            <p className="text-xs font-medium text-[#B45309] uppercase">Portée humaine</p>
-            <p className="mt-2 font-serif text-3xl font-medium text-[#1A1816]">
-              Des centaines d’élèves
+          </motion.div>
+          <motion.div
+            whileHover={{ y: -2 }}
+            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            className="py-8 md:px-8"
+          >
+            <p className="text-xs font-medium text-[#B45309] uppercase">Actions éducatives</p>
+            <p className="mt-2 bg-gradient-to-r from-[#1A1816] to-[#0F4C29] bg-clip-text font-serif text-3xl font-semibold text-transparent">
+              Soutien aux écoles
             </p>
             <p className="mt-1.5 text-sm leading-relaxed text-[#5C564E]">
-              Des effectifs d’enfants et d’élèves touchés suivis avec rigueur établissement par établissement.
+              Accompagner les établissements scolaires et encourager chaque élève dans son parcours.
             </p>
-          </div>
+          </motion.div>
+          <motion.div
+            whileHover={{ y: -2 }}
+            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            className="py-8 md:pl-8"
+          >
+            <p className="text-xs font-medium text-[#B45309] uppercase">Solidarité sociale</p>
+            <p className="mt-2 bg-gradient-to-r from-[#1A1816] to-[#92400E] bg-clip-text font-serif text-3xl font-semibold text-transparent">
+              Joie &amp; Partage
+            </p>
+            <p className="mt-1.5 text-sm leading-relaxed text-[#5C564E]">
+              Offrir une attention bienveillante et des instants de fraternité aux plus jeunes.
+            </p>
+          </motion.div>
         </div>
       </section>
 
@@ -132,19 +153,19 @@ export function HomePage({ onNavigate }: HomePageProps) {
               Portée de nos actions
             </p>
             <h2 className="font-serif text-3xl font-medium text-[#1A1816] sm:text-4xl">
-              Établissements visités et effectifs touchés
+              Établissements et effectifs touchés
             </h2>
           </div>
           <p className="max-w-md text-sm leading-relaxed text-[#5C564E]">
-            {REACH_SUMMARY.monthlySummary}
+            Aperçu des établissements scolaires et structures d’accueil accompagnés, et du nombre d’enfants et d’élèves touchés.
           </p>
         </div>
 
-        <div className="mt-8 divide-y divide-[#E5DDD0] rounded-xl border border-[#E5DDD0] bg-white px-6 sm:px-8">
+        <div className="mt-8 divide-y divide-[#E5DDD0] overflow-hidden rounded-xl border border-[#E5DDD0] bg-gradient-to-b from-white to-[#FCFBF8] shadow-xs">
           {identifiedReachSchools.map((school) => (
             <div
               key={school.id}
-              className="flex flex-col justify-between gap-4 py-6 sm:flex-row sm:items-center"
+              className="flex flex-col justify-between gap-4 px-6 py-6 transition-all duration-200 hover:bg-gradient-to-r hover:from-[#EFF6F2] hover:to-transparent sm:flex-row sm:items-center sm:px-8"
             >
               <div className="space-y-1">
                 <div className="flex flex-wrap items-center gap-2 text-xs text-[#5C564E]">
@@ -190,21 +211,23 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </div>
 
         <div className="mt-8 flex justify-end">
-          <button
+          <motion.button
             type="button"
+            whileHover={{ y: -2 }}
+            whileTap={{ scale: 0.98 }}
             onClick={() => onNavigate('ecoles')}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#0F4C29] px-5 py-2.5 text-sm font-medium text-[#FDFBF7] transition-colors hover:bg-[#166534]"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-gradient-to-r from-[#0F4C29] to-[#1A6B3C] px-5 py-2.5 text-sm font-medium text-[#FDFBF7] shadow-xs transition-all hover:from-[#145C32] hover:to-[#22854B] hover:shadow-md"
           >
             <span>Consulter la rubrique Nos écoles</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </button>
+          </motion.button>
         </div>
       </section>
 
       {/* Section 4: Deep Forest Dual Video Story */}
       <section
         id="video-terrain"
-        className="bg-[#0D3B20] py-16 text-[#FDFBF7] lg:py-24"
+        className="bg-gradient-to-br from-[#082916] via-[#0F4C29] to-[#17683A] py-16 text-[#FDFBF7] lg:py-24"
       >
         <div className="mx-auto max-w-6xl px-6">
           <div className="max-w-3xl space-y-4">
@@ -316,11 +339,12 @@ export function HomePage({ onNavigate }: HomePageProps) {
             return (
               <motion.article
                 key={item.id}
-                initial={{ opacity: 0, y: 14 }}
+                initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
+                whileHover={{ y: -3 }}
                 viewport={{ once: true, margin: '-40px' }}
-                transition={{ duration: 0.35, delay: 0.04 }}
-                className="overflow-hidden rounded-xl border border-[#E5DDD0] bg-white p-5 shadow-xs transition-shadow duration-200 hover:shadow-md sm:p-7"
+                transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                className="overflow-hidden rounded-xl border border-[#E5DDD0] bg-gradient-to-br from-white via-[#FDFBF7] to-[#F5F9F6] p-5 shadow-xs transition-all duration-300 hover:border-[#0F4C29]/35 hover:shadow-md sm:p-7"
               >
                 {isPortrait ? (
                   <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
@@ -390,110 +414,133 @@ export function HomePage({ onNavigate }: HomePageProps) {
       </section>
 
       {/* Section 6: Closing Invitation */}
-      <section className="border-t border-[#E5DDD0] bg-[#F6F0E6]/65 py-16">
+      <section className="border-t border-[#E5DDD0] bg-gradient-to-r from-[#F6F0E6] via-[#FBF8F1] to-[#ECF4EF] py-16">
         <div className="mx-auto max-w-4xl px-6 text-center">
           <p className="text-xs font-medium tracking-wider text-[#B45309] uppercase">
             Poursuivre l’élan solidaire
           </p>
           <h2 className="mt-3 font-serif text-3xl font-medium text-[#1A1816] sm:text-4xl">
-            Échanger avec l’équipe GREENLAND
+            Échanger avec l’équipe Green Hand Œuvre Caritative
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-[#5C564E]">
             {SITE_IDENTITY.missionStatement}
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-            <button
+            <motion.button
               type="button"
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.98 }}
               onClick={() => onNavigate('contact')}
-              className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#0F4C29] px-6 py-2.5 text-sm font-medium text-[#FDFBF7] transition-colors hover:bg-[#166534]"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-gradient-to-r from-[#0F4C29] to-[#1A6B3C] px-6 py-2.5 text-sm font-medium text-[#FDFBF7] shadow-xs transition-all hover:from-[#145C32] hover:to-[#22854B] hover:shadow-md"
             >
               Prendre contact
-            </button>
-            <button
+            </motion.button>
+            <motion.button
               type="button"
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.98 }}
               onClick={() => onNavigate('a-propos')}
               className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-[#D6CEBE] bg-white px-6 py-2.5 text-sm font-medium text-[#1A1816] transition-colors hover:border-[#0F4C29] hover:text-[#0F4C29]"
             >
-              À propos de GREENLAND
-            </button>
+              À propos de Green Hand Œuvre Caritative
+            </motion.button>
           </div>
         </div>
       </section>
 
       {/* Lightbox Modal */}
-      {activeLightboxItem && lightboxIndex !== null && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="home-lightbox-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 sm:p-6"
-          onClick={() => setLightboxIndex(null)}
-        >
-          <div
-            className="relative max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-xl border border-[#E5DDD0] bg-[#FDFBF7] p-5 sm:p-8"
-            onClick={(e) => e.stopPropagation()}
+      <AnimatePresence>
+        {activeLightboxItem && lightboxIndex !== null && (
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="home-lightbox-title"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-xs sm:p-6"
+            onClick={() => setLightboxIndex(null)}
           >
-            <div className="flex items-start justify-between gap-4 border-b border-[#E5DDD0] pb-4">
-              <div>
-                <p className="text-xs font-medium text-[#B45309]">
-                  {activeLightboxItem.categoryLabel} · {lightboxIndex + 1} / {photoGalleryItems.length}
-                </p>
-                <h2
-                  id="home-lightbox-title"
-                  className="mt-1 font-serif text-2xl font-medium text-[#1A1816] sm:text-3xl"
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 8 }}
+              transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+              className="relative max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-xl border border-[#E5DDD0] bg-gradient-to-b from-[#FDFBF7] to-[#F7F3EA] p-5 shadow-2xl sm:p-8"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-start justify-between gap-4 border-b border-[#E5DDD0] pb-4">
+                <div>
+                  <p className="text-xs font-medium text-[#B45309]">
+                    {activeLightboxItem.categoryLabel} · {lightboxIndex + 1} / {photoGalleryItems.length}
+                  </p>
+                  <h2
+                    id="home-lightbox-title"
+                    className="mt-1 font-serif text-2xl font-medium text-[#1A1816] sm:text-3xl"
+                  >
+                    {activeLightboxItem.title}
+                  </h2>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setLightboxIndex(null)}
+                  aria-label="Fermer l'image"
+                  className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-[#E5DDD0] bg-white text-[#1A1816] transition-colors hover:border-[#0F4C29]"
                 >
-                  {activeLightboxItem.title}
-                </h2>
+                  <X className="h-5 w-5" aria-hidden="true" />
+                </button>
               </div>
-              <button
-                type="button"
-                onClick={() => setLightboxIndex(null)}
-                aria-label="Fermer l'image"
-                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-[#E5DDD0] bg-white text-[#1A1816] hover:border-[#0F4C29]"
-              >
-                <X className="h-5 w-5" aria-hidden="true" />
-              </button>
-            </div>
 
-            <div className="mt-5">
-              <img
-                src={activeLightboxItem.mediaUrl}
-                alt={activeLightboxItem.title}
-                referrerPolicy="no-referrer"
-                className="mx-auto max-h-[60vh] w-auto rounded-lg object-contain"
-              />
-              <p className="mt-4 text-center text-sm leading-relaxed text-[#5C564E]">
-                {activeLightboxItem.caption}
-              </p>
-            </div>
+              <div className="mt-5">
+                <AnimatePresence mode="wait">
+                  <motion.img
+                    key={activeLightboxItem.id}
+                    initial={{ opacity: 0, scale: 0.98 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.2 }}
+                    src={activeLightboxItem.mediaUrl}
+                    alt={activeLightboxItem.title}
+                    referrerPolicy="no-referrer"
+                    className="mx-auto max-h-[60vh] w-auto rounded-lg object-contain"
+                  />
+                </AnimatePresence>
+                <p className="mt-4 text-center text-sm leading-relaxed text-[#5C564E]">
+                  {activeLightboxItem.caption}
+                </p>
+              </div>
 
-            <div className="mt-6 flex items-center justify-between border-t border-[#E5DDD0] pt-4">
-              <button
-                type="button"
-                onClick={() =>
-                  setLightboxIndex(
-                    (lightboxIndex - 1 + photoGalleryItems.length) % photoGalleryItems.length
-                  )
-                }
-                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[#E5DDD0] bg-white px-4 py-2 text-xs font-medium text-[#1A1816] hover:border-[#0F4C29]"
-              >
-                <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-                <span>Précédente</span>
-              </button>
-              <button
-                type="button"
-                onClick={() =>
-                  setLightboxIndex((lightboxIndex + 1) % photoGalleryItems.length)
-                }
-                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[#E5DDD0] bg-white px-4 py-2 text-xs font-medium text-[#1A1816] hover:border-[#0F4C29]"
-              >
-                <span>Suivante</span>
-                <ChevronRight className="h-4 w-4" aria-hidden="true" />
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+              <div className="mt-6 flex items-center justify-between border-t border-[#E5DDD0] pt-4">
+                <motion.button
+                  type="button"
+                  whileTap={{ scale: 0.97 }}
+                  onClick={() =>
+                    setLightboxIndex(
+                      (lightboxIndex - 1 + photoGalleryItems.length) % photoGalleryItems.length
+                    )
+                  }
+                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[#E5DDD0] bg-white px-4 py-2 text-xs font-medium text-[#1A1816] transition-colors hover:border-[#0F4C29]"
+                >
+                  <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+                  <span>Précédente</span>
+                </motion.button>
+                <motion.button
+                  type="button"
+                  whileTap={{ scale: 0.97 }}
+                  onClick={() =>
+                    setLightboxIndex((lightboxIndex + 1) % photoGalleryItems.length)
+                  }
+                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[#E5DDD0] bg-white px-4 py-2 text-xs font-medium text-[#1A1816] transition-colors hover:border-[#0F4C29]"
+                >
+                  <span>Suivante</span>
+                  <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                </motion.button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

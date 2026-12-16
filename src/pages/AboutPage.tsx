@@ -20,7 +20,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
           Accueil
         </button>
         <span aria-hidden="true">/</span>
-        <span className="text-[#1A1816]">À propos de GREENLAND</span>
+        <span className="text-[#1A1816]">À propos de Green Hand Œuvre Caritative</span>
       </nav>
 
       <header className="max-w-3xl space-y-4 border-b border-[#E5DDD0] pb-8">
@@ -28,7 +28,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
           Identité &amp; Vocation sociale
         </p>
         <h1 className="font-serif text-4xl font-medium tracking-tight text-[#1A1816] sm:text-5xl">
-          À propos de GREENLAND
+          À propos de Green Hand Œuvre Caritative
         </h1>
         <p className="text-base leading-relaxed text-[#5C564E] sm:text-lg">
           {ABOUT_CONTENT.visionTitle}
@@ -57,11 +57,11 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
         <div className="lg:col-span-5">
           <MediaFrame
             src={FIELD_MEDIA.teamInclusiveVisit}
-            alt="Membres de l’équipe GREENLAND en visite solidaire auprès des enfants"
+            alt="Membres de l’équipe Green Hand Œuvre Caritative en visite solidaire auprès des enfants"
             aspectRatio="9:16"
             imagePosition="top"
             figureLabel="Sur le terrain"
-            caption="L’équipe GREENLAND à l’écoute des enfants et des familles, dans un esprit d’accueil et d’inclusion."
+            caption="L’équipe Green Hand Œuvre Caritative à l’écoute des enfants et des familles, dans un esprit d’accueil et d’inclusion."
           />
         </div>
       </section>
@@ -80,11 +80,12 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
           {ABOUT_CONTENT.values.map((val, idx) => (
             <motion.div
               key={val.index}
-              initial={{ opacity: 0, y: 10 }}
+              initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
+              whileHover={{ y: -3 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.3, delay: idx * 0.05 }}
-              className="rounded-xl border border-[#E5DDD0] bg-white p-7 shadow-xs"
+              transition={{ duration: 0.3, delay: idx * 0.05, ease: [0.16, 1, 0.3, 1] }}
+              className="rounded-xl border border-[#E5DDD0] bg-gradient-to-br from-white via-[#FDFBF7] to-[#F4F8F5] p-7 shadow-xs transition-all duration-300 hover:border-[#0F4C29]/35 hover:shadow-md"
             >
               <p className="text-xs font-medium text-[#B45309] tabular-nums">
                 {val.index}.
@@ -132,21 +133,25 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
             </ol>
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
-              <button
+              <motion.button
                 type="button"
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.98 }}
                 onClick={() => onNavigate('ecoles')}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-[#0F4C29] px-5 py-2.5 text-sm font-medium text-[#FDFBF7] transition-colors hover:bg-[#166534]"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-gradient-to-r from-[#0F4C29] to-[#1A6B3C] px-5 py-2.5 text-sm font-medium text-[#FDFBF7] shadow-xs transition-all hover:from-[#145C32] hover:to-[#22854B] hover:shadow-md"
               >
                 <span>Découvrir nos écoles</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </button>
-              <button
+              </motion.button>
+              <motion.button
                 type="button"
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.98 }}
                 onClick={() => onNavigate('galerie')}
                 className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-[#D6CEBE] bg-white px-5 py-2.5 text-sm font-medium text-[#1A1816] transition-colors hover:border-[#0F4C29] hover:text-[#0F4C29]"
               >
                 <span>Parcourir la galerie photo &amp; vidéo</span>
-              </button>
+              </motion.button>
             </div>
           </div>
         </div>

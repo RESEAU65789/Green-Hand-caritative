@@ -1,4 +1,5 @@
 import { FormEvent, useState } from 'react';
+import { motion } from 'motion/react';
 import { Check, Clock, Mail, MapPin, Phone } from 'lucide-react';
 import { PageId } from '../types/greenland';
 import { OFFICIAL_CONTACT } from '../data/greenlandContent';
@@ -61,7 +62,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
   const mailtoHref =
     OFFICIAL_CONTACT.email && submittedData
       ? `mailto:${encodeURIComponent(OFFICIAL_CONTACT.email)}?subject=${encodeURIComponent(
-          `[GREENLAND] ${submittedData.subject}`
+          `[Green Hand Œuvre Caritative] ${submittedData.subject}`
         )}&body=${encodeURIComponent(
           `Bonjour,\n\nNom : ${submittedData.fullName}\n${
             submittedData.organization ? `Organisation : ${submittedData.organization}\n` : ''
@@ -91,14 +92,14 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
           Contact
         </h1>
         <p className="text-base leading-relaxed text-[#5C564E] sm:text-lg">
-          Prenez contact avec l’équipe de GREENLAND pour toute question relative à ses œuvres caritatives, aux établissements scolaires accompagnés ou aux partenariats sociaux.
+          Prenez contact avec l’équipe de Green Hand Œuvre Caritative pour toute question relative à ses œuvres caritatives, aux établissements scolaires accompagnés ou aux partenariats sociaux.
         </p>
       </header>
 
       <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-12">
         {/* Left: Official Contact Directory */}
         <section className="space-y-6 lg:col-span-5">
-          <div className="space-y-6 border border-[#E5DDD0] bg-white p-7">
+          <div className="space-y-6 rounded-xl border border-[#E5DDD0] bg-gradient-to-br from-white via-[#FDFBF7] to-[#F5F9F6] p-7 shadow-xs">
             <div>
               <p className="text-xs font-medium tracking-wider text-[#5C564E] uppercase">
                 Coordonnées officielles
@@ -172,7 +173,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
 
         {/* Right: Structured Message Form */}
         <section className="lg:col-span-7">
-          <div className="border border-[#E5DDD0] bg-white p-7 sm:p-8">
+          <div className="rounded-xl border border-[#E5DDD0] bg-gradient-to-br from-white to-[#FCFBF8] p-7 shadow-xs sm:p-8">
             <h2 className="font-serif text-3xl font-medium text-[#1A1816]">
               Préparer un message
             </h2>
@@ -271,12 +272,14 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
               )}
 
               <div className="flex flex-wrap items-center gap-4 pt-2">
-                <button
+                <motion.button
                   type="submit"
-                  className="inline-flex min-h-[44px] items-center justify-center rounded-md bg-[#0F4C29] px-6 py-2.5 text-sm font-medium text-[#FDFBF7] transition-colors hover:bg-[#166534]"
+                  whileHover={{ y: -2 }}
+                  whileTap={{ scale: 0.98 }}
+                  className="inline-flex min-h-[44px] items-center justify-center rounded-md bg-gradient-to-r from-[#0F4C29] to-[#1A6B3C] px-6 py-2.5 text-sm font-medium text-[#FDFBF7] shadow-xs transition-all hover:from-[#145C32] hover:to-[#22854B] hover:shadow-md"
                 >
                   Valider le message
-                </button>
+                </motion.button>
                 {submittedData && (
                   <button
                     type="button"

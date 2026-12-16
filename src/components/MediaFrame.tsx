@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { motion } from 'motion/react';
 import { Image as ImageIcon, Play } from 'lucide-react';
 import { MediaAspect } from '../types/greenland';
 
@@ -42,7 +43,7 @@ export function MediaFrame({
 
   const content = (
     <div
-      className={`relative overflow-hidden rounded-lg border border-[#E5DDD0] bg-[#F6F0E6] ${ratioClass} ${
+      className={`relative overflow-hidden rounded-xl border border-[#E5DDD0] bg-gradient-to-br from-[#F6F0E6] to-[#EAE3D5] ${ratioClass} ${
         isPortrait ? 'mx-auto w-full max-w-[420px]' : 'w-full'
       } ${onClick ? 'cursor-pointer group' : ''} ${className}`}
     >
@@ -53,17 +54,17 @@ export function MediaFrame({
             alt={alt}
             referrerPolicy="no-referrer"
             onError={() => setHasError(true)}
-            className={`h-full w-full object-cover ${posClass} transition-transform duration-300 ease-out group-hover:scale-[1.02]`}
+            className={`h-full w-full object-cover ${posClass} transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]`}
           />
           {isVideoThumb && (
-            <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/25 transition-colors duration-200 group-hover:bg-black/35">
-              <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#FDFBF7]/95 text-[#0F4C29] shadow-lg transition-transform duration-200 group-hover:scale-105">
+            <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-gradient-to-t from-[#082916]/45 via-black/15 to-transparent transition-colors duration-300 group-hover:from-[#082916]/55">
+              <div className="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-[#FDFBF7] to-[#FDE68A] text-[#0F4C29] shadow-lg transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110">
                 <Play className="ml-0.5 h-6 w-6 fill-current" aria-hidden="true" />
               </div>
             </div>
           )}
           {onClick && !isVideoThumb && (
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent opacity-0 transition-opacity duration-200 group-hover:opacity-100" />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B3B20]/30 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
           )}
         </>
       ) : (
@@ -78,14 +79,15 @@ export function MediaFrame({
   return (
     <figure className="flex flex-col">
       {onClick ? (
-        <button
+        <motion.button
           type="button"
+          whileTap={{ scale: 0.99 }}
           onClick={onClick}
           className="w-full text-left focus-visible:outline-2 focus-visible:outline-[#0F4C29]"
           aria-label={`Agrandir : ${alt}`}
         >
           {content}
-        </button>
+        </motion.button>
       ) : (
         content
       )}

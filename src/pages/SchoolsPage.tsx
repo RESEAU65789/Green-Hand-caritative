@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { motion } from 'motion/react';
 import { ArrowRight, MapPin, Users } from 'lucide-react';
 import { PageId } from '../types/greenland';
 import { REACH_SUMMARY, SCHOOLS_DIRECTORY } from '../data/greenlandContent';
@@ -43,7 +44,7 @@ export function SchoolsPage({ onNavigate }: SchoolsPageProps) {
         </p>
       </header>
 
-      {/* Location filter */}
+      {/* Location filter with gliding gradient indicator */}
       <div className="mt-8 flex flex-wrap items-center gap-2 border-b border-[#E5DDD0] pb-6">
         {filterOptions.map((opt) => {
           const isActive = locationFilter === opt;
@@ -53,24 +54,35 @@ export function SchoolsPage({ onNavigate }: SchoolsPageProps) {
               type="button"
               onClick={() => setLocationFilter(opt)}
               aria-pressed={isActive}
-              className={`min-h-[40px] rounded-md px-3.5 py-2 text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-150 ${
+              className={`relative min-h-[40px] rounded-md px-4 py-2 text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-200 ${
                 isActive
-                  ? 'bg-[#0F4C29] text-[#FDFBF7]'
-                  : 'border border-[#E5DDD0] bg-white text-[#5C564E] hover:border-[#0F4C29] hover:text-[#1A1816]'
+                  ? 'text-[#FDFBF7]'
+                  : 'border border-[#E5DDD0] bg-white text-[#5C564E] hover:border-[#0F4C29] hover:text-[#0F4C29]'
               }`}
             >
-              {opt}
+              {isActive && (
+                <motion.span
+                  layoutId="schools-filter-pill"
+                  transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                  className="absolute inset-0 rounded-md bg-gradient-to-r from-[#0F4C29] to-[#1A6B3C] shadow-xs"
+                />
+              )}
+              <span className="relative z-10">{opt}</span>
             </button>
           );
         })}
       </div>
 
-      {/* Text-only institutional ledger (no unmatched images attached to school names) */}
-      <div className="mt-10 divide-y divide-[#E5DDD0] rounded-xl border border-[#E5DDD0] bg-white px-6 sm:px-8">
-        {visibleSchools.map((school) => (
-          <article
+      {/* Text-only institutional ledger */}
+      <div className="mt-10 divide-y divide-[#E5DDD0] overflow-hidden rounded-xl border border-[#E5DDD0] bg-gradient-to-b from-white to-[#FCFBF8] shadow-xs">
+        {visibleSchools.map((school, idx) => (
+          <motion.article
             key={school.id}
-            className="flex flex-col justify-between gap-4 py-7 sm:flex-row sm:items-center"
+            layout
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.25, delay: idx * 0.03 }}
+            className="flex flex-col justify-between gap-4 px-6 py-7 transition-all duration-200 hover:bg-gradient-to-r hover:from-[#EFF6F2] hover:to-transparent sm:flex-row sm:items-center sm:px-8"
           >
             <div className="space-y-1.5">
               <div className="flex flex-wrap items-center gap-2 text-xs text-[#5C564E]">
@@ -112,12 +124,12 @@ export function SchoolsPage({ onNavigate }: SchoolsPageProps) {
                 </p>
               )}
             </div>
-          </article>
+          </motion.article>
         ))}
       </div>
 
       {/* Link to Gallery for all field photos & videos */}
-      <section className="mt-12 flex flex-col justify-between gap-6 rounded-xl border border-[#E5DDD0] bg-[#F6F0E6] p-7 sm:flex-row sm:items-center">
+      <section className="mt-12 flex flex-col justify-between gap-6 rounded-xl border border-[#E5DDD0] bg-gradient-to-r from-[#F6F0E6] via-[#FBF8F1] to-[#ECF4EF] p-7 sm:flex-row sm:items-center">
         <div className="space-y-1">
           <h2 className="font-serif text-2xl font-medium text-[#1A1816]">
             Découvrir les moments vécus en images
@@ -126,14 +138,16 @@ export function SchoolsPage({ onNavigate }: SchoolsPageProps) {
             Retrouvez l’ensemble des photographies et des vidéos tournées lors de nos visites dans la rubrique Galerie.
           </p>
         </div>
-        <button
+        <motion.button
           type="button"
+          whileHover={{ y: -2 }}
+          whileTap={{ scale: 0.98 }}
           onClick={() => onNavigate('galerie')}
-          className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-lg bg-[#0F4C29] px-5 py-2.5 text-sm font-medium text-[#FDFBF7] transition-colors hover:bg-[#166534]"
+          className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-lg bg-gradient-to-r from-[#0F4C29] to-[#1A6B3C] px-5 py-2.5 text-sm font-medium text-[#FDFBF7] shadow-xs transition-all hover:from-[#145C32] hover:to-[#22854B] hover:shadow-md"
         >
           <span>Ouvrir la Galerie</span>
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
-        </button>
+        </motion.button>
       </section>
     </div>
   );

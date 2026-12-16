@@ -31,19 +31,20 @@ export function RealizationsPage({ onNavigate }: RealizationsPageProps) {
           Nos réalisations
         </h1>
         <p className="text-base leading-relaxed text-[#5C564E] sm:text-lg">
-          Retrouvez en images et en vidéo les temps forts déjà vécus par GREENLAND auprès des élèves et des établissements scolaires.
+          Retrouvez en images et en vidéo les temps forts déjà vécus par Green Hand Œuvre Caritative auprès des élèves et des établissements scolaires.
         </p>
       </header>
 
-      <div className="mt-12 divide-y divide-[#E5DDD0] border-b border-[#E5DDD0]">
+      <div className="mt-12 space-y-10">
         {REALIZATIONS_ARCHIVE.map((item, idx) => (
           <motion.article
             key={item.id}
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
+            whileHover={{ y: -3 }}
             viewport={{ once: true, margin: '-40px' }}
-            transition={{ duration: 0.3, delay: idx * 0.04 }}
-            className="grid grid-cols-1 items-start gap-8 py-12 first:pt-0 lg:grid-cols-12"
+            transition={{ duration: 0.35, delay: idx * 0.04, ease: [0.16, 1, 0.3, 1] }}
+            className="grid grid-cols-1 items-start gap-8 rounded-xl border border-[#E5DDD0] bg-gradient-to-br from-white via-[#FDFBF7] to-[#F5F9F6] p-6 shadow-xs transition-all duration-300 hover:border-[#0F4C29]/35 hover:shadow-md sm:p-8 lg:grid-cols-12"
           >
             <div className="space-y-3 lg:col-span-3">
               <p className="text-xs font-medium text-[#B45309] tabular-nums">
