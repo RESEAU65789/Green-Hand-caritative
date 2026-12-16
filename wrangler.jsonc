@@ -1,8 +1,0 @@
-{
-  "name": "green-hand-oeuvre-caritative",
-  "compatibility_date": "2025-12-01",
-  "assets": {
-    "directory": "./dist",
-    "not_found_handling": "single-page-application"
-  }
-}
