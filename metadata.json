@@ -1,0 +1,6 @@
+{
+  "name": "GREENLAND — Œuvres Caritatives",
+  "description": "Site institutionnel de présentation des œuvres caritatives, des actions sociales et des initiatives éducatives de GREENLAND.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
