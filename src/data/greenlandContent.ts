@@ -35,11 +35,11 @@ export const FIELD_MEDIA = {
 export const SITE_IDENTITY = {
   brandName: 'Green Hand Œuvre Caritative',
   subtitle: 'Œuvres caritatives, solidarité et soutien à l’éducation',
-  heroHeadline: 'Chaque sourire d’enfant est une promesse d’avenir',
+  heroHeadline: 'Parce que chaque enfant mérite de se sentir entouré',
   heroLead:
-    'Green Hand Œuvre Caritative agit avec cœur pour la solidarité, le soutien à l’éducation et l’épanouissement des enfants, en allant directement à la rencontre des écoles et des structures d’accueil.',
+    'Derrière chaque visite de Green Hand Œuvre Caritative, il y a une main tendue, une écoute vraie et ces éclats de rire d’enfants qui transforment à jamais ceux qui les partagent.',
   missionStatement:
-    'Rencontrer les élèves, saluer les équipes éducatives et partager des instants d’attention et de joie fraternelle : telle est la portée humaine qui anime chacune de nos visites.',
+    'Prendre le temps d’écouter un enfant, encourager toute une classe et rappeler à chacun qu’il n’est pas seul : telle est la promesse de cœur qui guide chacun de nos pas.',
   independenceNote:
     'Site institutionnel consacré exclusivement aux œuvres caritatives, aux actions sociales et aux initiatives éducatives de Green Hand Œuvre Caritative.',
 } as const;
@@ -51,42 +51,42 @@ export const REACH_SUMMARY = {
 } as const;
 
 export const ABOUT_CONTENT = {
-  visionTitle: 'Être présents là où le cœur et l’école se rencontrent',
+  visionTitle: 'Aller là où un regard bienveillant peut illuminer une journée d’enfance',
   visionBody:
-    'Derrière chaque action de Green Hand Œuvre Caritative se trouvent des visages, des poignées de main chaleureuses et l’émotion sincère d’enfants qui se sentent entourés et encouragés. Notre démarche repose sur la rencontre directe : venir écouter, partager un moment de joie avec les élèves et témoigner notre attachement à l’éducation.',
+    'Ce qui nous touche le plus sur le terrain ne tient pas dans un discours : c’est la main d’un grand frère qui rassure son petit frère, le sourire timide qui s’ouvre peu à peu en salle de classe, et la fierté dans les yeux d’un élève encouragé devant ses camarades. Nous croyons qu’une présence humaine sincère laisse une empreinte durable dans le cœur d’un enfant.',
   editorialQuote:
     'Que votre passage dans notre école soit agréable et rempli de belles émotions.',
   values: [
     {
       index: '01',
-      title: 'Présence humaine & Écoute',
+      title: 'La tendresse avant tout',
       description:
-        'Aller directement à la rencontre des élèves, des responsables d’établissements et des structures d’accueil pour vivre des moments authentiques.',
+        'S’asseoir à hauteur d’enfant, prendre le temps d’écouter et offrir une présence douce, patiente et rassurante.',
     },
     {
       index: '02',
-      title: 'Joie & Dignité pour chaque enfant',
+      title: 'Dignité & Inclusion',
       description:
-        'Veiller à ce que chaque visite soit vécue comme un instant fraternel où chaque enfant, sans distinction, trouve toute sa place.',
+        'Veiller à ce que chaque enfant, sans aucune distinction, se sente pleinement accueilli, respecté et entouré.',
     },
     {
       index: '03',
-      title: 'Attachement à l’éducation',
+      title: 'Croire en leur avenir',
       description:
-        'Encourager les élèves dans leur parcours scolaire en valorisant le rôle essentiel des écoles et des enseignants.',
+        'Soutenir les élèves et saluer le dévouement quotidien des enseignants qui font vivre chaque salle de classe.',
     },
     {
       index: '04',
-      title: 'Solidarité de terrain',
+      title: 'Fidélité sur le terrain',
       description:
-        'Multiplier les rencontres concrètes dans différentes localités afin de tisser des liens fidèles avec les communautés éducatives.',
+        'Revenir, tisser des liens sincères avec les communautés et rester proches de celles et ceux qui portent l’enfance.',
     },
   ] satisfies ValueItem[],
   objectives: [
-    'Poursuivre les visites de proximité dans les établissements scolaires et structures d’accueil.',
-    'Partager des moments conviviaux et des remises de présents dans une atmosphère de confiance et de respect.',
-    'Accorder une attention bienveillante à tous les enfants accueillis au sein des écoles et des foyers.',
-    'Faire connaître la portée humaine de nos actions à travers les témoignages et les images recueillies sur place.',
+    'Poursuivre nos visites de cœur au plus près des écoles et des structures d’accueil.',
+    'Offrir des moments de partage et de joie qui restent dans la mémoire des enfants.',
+    'Entourer chaque jeune d’attention, de respect et d’encouragements pour son parcours.',
+    'Faire rayonner ces visages et ces paroles de gratitude pour éveiller davantage de solidarité.',
   ],
 } as const;
 
@@ -368,10 +368,10 @@ export const GALLERY_SLOTS: GalleryItem[] = [
     id: 'gal-accueil-enfants',
     figureNumber: 'Photo 04',
     category: 'ecoles',
-    categoryLabel: 'Rencontres',
-    title: 'Rencontre chaleureuse auprès des enfants',
+    categoryLabel: 'Fraternité & Accueil',
+    title: 'Fraternité et tendresse à hauteur d’enfants',
     caption:
-      'Un moment fraternel et attentif partagé avec les plus jeunes lors d’une visite.',
+      'Un aîné porte doucement le plus petit dans ses bras, des regards confiants tournés vers demain : un instant d’une humanité bouleversante.',
     mediaType: 'image',
     mediaUrl: FIELD_MEDIA.orphanageChildrenGroup,
     aspectRatio: '9:16',
@@ -381,10 +381,10 @@ export const GALLERY_SLOTS: GalleryItem[] = [
     id: 'gal-ecoute-douceur',
     figureNumber: 'Photo 05',
     category: 'equipe',
-    categoryLabel: 'Solidarité & Équipe',
-    title: 'Écoute attentive et tendresse auprès des plus jeunes',
+    categoryLabel: 'Proximité & Écoute',
+    title: 'Un moment de calme, blottie contre une présence bienveillante',
     caption:
-      'Un instant calme et touchant de proximité entre une bénévole et une jeune enfant.',
+      'Quand les grands discours s’effacent devant la simple douceur d’écouter et de rassurer une toute petite fille.',
     mediaType: 'image',
     mediaUrl: FIELD_MEDIA.volunteerListeningChild,
     aspectRatio: '9:16',
@@ -395,9 +395,9 @@ export const GALLERY_SLOTS: GalleryItem[] = [
     figureNumber: 'Photo 06',
     category: 'equipe',
     categoryLabel: 'Solidarité & Équipe',
-    title: 'Sourires partagés avec l’équipe sur le terrain',
+    title: 'La chaleur d’un sourire partagé',
     caption:
-      'Chaleur humaine et complicité lors de l’accueil des plus petits.',
+      'Trois visages rayonnants et un tout-petit blotti tout contre elles : la tendresse se vit aussi dans la simplicité de ces instants.',
     mediaType: 'image',
     mediaUrl: FIELD_MEDIA.teamWarmSelfie,
     aspectRatio: '16:9',
@@ -408,9 +408,9 @@ export const GALLERY_SLOTS: GalleryItem[] = [
     figureNumber: 'Photo 07',
     category: 'equipe',
     categoryLabel: 'Solidarité & Équipe',
-    title: 'Avec les directions et représentants locaux',
+    title: 'Main dans la main avec ceux qui veillent sur les élèves',
     caption:
-      'Photo de groupe devant un établissement avec les responsables éducatifs et l’équipe de visite.',
+      'Aux côtés des directeurs, enseignants et anciens du village qui consacrent leur cœur à l’éducation de la jeunesse.',
     mediaType: 'image',
     mediaUrl: FIELD_MEDIA.schoolLeadersGroup,
     aspectRatio: '4:3',
@@ -421,9 +421,9 @@ export const GALLERY_SLOTS: GalleryItem[] = [
     figureNumber: 'Photo 08',
     category: 'ecoles',
     categoryLabel: 'Rencontres scolaires',
-    title: 'Face aux élèves rassemblés dans la cour',
+    title: 'L’émotion d’être attendus dans la cour d’école',
     caption:
-      'Temps d’échange et de parole avec les classes réunies en plein air.',
+      'Des rangs d’élèves attentifs et chaleureux, venus écouter et partager un moment de cœur en plein air.',
     mediaType: 'image',
     mediaUrl: FIELD_MEDIA.volunteerFacingStudents,
     aspectRatio: '9:16',
@@ -434,9 +434,9 @@ export const GALLERY_SLOTS: GalleryItem[] = [
     figureNumber: 'Photo 09',
     category: 'distributions',
     categoryLabel: 'Distributions & Joie',
-    title: 'L’élan de joie à l’ombre des arbres',
+    title: 'Sous les manguiers, une marée de sourires',
     caption:
-      'Les élèves réunis sous les arbres brandissent leurs présents avec des sourires radieux.',
+      'Quand les sachets s’élèvent et que les rires fusent d’un bout à l’autre de la cour, la joie des enfants balaie toute fatigue.',
     mediaType: 'image',
     mediaUrl: FIELD_MEDIA.miangCelebrationWide,
     aspectRatio: '16:9',
@@ -447,9 +447,9 @@ export const GALLERY_SLOTS: GalleryItem[] = [
     figureNumber: 'Photo 10',
     category: 'ecoles',
     categoryLabel: 'Rencontres scolaires',
-    title: 'Photo de famille devant l’établissement',
+    title: 'Une grande famille réunie devant les classes',
     caption:
-      'Élèves, encadrants et équipe réunis devant les salles de classe lors d’une remise solidaire.',
+      'Les tout-petits serrés les uns contre les autres devant leur école, fiers de tenir leur présent contre eux.',
     mediaType: 'image',
     mediaUrl: FIELD_MEDIA.bakassaFacadeGroup,
     aspectRatio: '3:4',
@@ -460,9 +460,9 @@ export const GALLERY_SLOTS: GalleryItem[] = [
     figureNumber: 'Photo 11',
     category: 'distributions',
     categoryLabel: 'Distributions & Joie',
-    title: 'Sourires partagés en salle de classe',
+    title: 'Des yeux qui brillent en salle de classe',
     caption:
-      'Un moment de complicité et de chaleur humaine au milieu des élèves et de notre équipe.',
+      'Au milieu des élèves en uniforme vert, la fierté de recevoir une attention rien que pour soi.',
     mediaType: 'image',
     mediaUrl: FIELD_MEDIA.classroomVolunteerSmile,
     aspectRatio: '16:9',
@@ -473,9 +473,9 @@ export const GALLERY_SLOTS: GalleryItem[] = [
     figureNumber: 'Photo 12',
     category: 'ecoles',
     categoryLabel: 'Rencontres scolaires',
-    title: 'Les élèves réunis dans la cour d’école',
+    title: 'Visages d’enfance devant leur école',
     caption:
-      'Après la visite, les enfants posent ensemble devant les bâtiments de leur établissement.',
+      'Des regards calmes, curieux et pleins d’espérance au terme d’une matinée de partage.',
     mediaType: 'image',
     mediaUrl: FIELD_MEDIA.bakassaStudentsSmile,
     aspectRatio: '4:3',
@@ -486,9 +486,9 @@ export const GALLERY_SLOTS: GalleryItem[] = [
     figureNumber: 'Photo 13',
     category: 'distributions',
     categoryLabel: 'Distributions & Joie',
-    title: 'Célébration en plein air',
+    title: 'Des dizaines de mains levées vers l’avenir',
     caption:
-      'Des dizaines de mains levées vers le ciel : un instant fort de solidarité partagée.',
+      'Chaque bras tendu vers le ciel dit l’élan d’une enfance qui ne demande qu’à être encouragée et aimée.',
     mediaType: 'image',
     mediaUrl: FIELD_MEDIA.miangOutdoorBags,
     aspectRatio: '16:9',
@@ -498,10 +498,10 @@ export const GALLERY_SLOTS: GalleryItem[] = [
     id: 'gal-equipe-inclusion',
     figureNumber: 'Photo 14',
     category: 'equipe',
-    categoryLabel: 'Solidarité & Équipe',
-    title: 'Présence attentive auprès de chaque enfant',
+    categoryLabel: 'Dignité & Inclusion',
+    title: 'Ne laisser aucun enfant en marge',
     caption:
-      'Sur le terrain avec le sourire, à l’écoute de chaque enfant et de chaque famille.',
+      'À ses côtés avec le sourire et une attention sincère : chaque visite rappelle que chaque enfant mérite la même tendresse et la même joie.',
     mediaType: 'image',
     mediaUrl: FIELD_MEDIA.teamInclusiveVisit,
     aspectRatio: '9:16',
