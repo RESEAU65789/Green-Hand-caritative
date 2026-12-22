@@ -39,16 +39,17 @@ export function ActionsPage({ onNavigate }: ActionsPageProps) {
         <span className="text-[#1A1816]">Nos actions caritatives</span>
       </nav>
 
-      <header className="max-w-3xl space-y-4 border-b border-[#E5DDD0] pb-8">
-        <p className="text-xs font-medium tracking-wider text-[#B45309] uppercase">
+      <header className="max-w-3xl space-y-4 pb-8">
+        <p className="text-xs font-semibold tracking-wider text-[#B45309] uppercase">
           Solidarité · Entraide · Présence concrète
         </p>
-        <h1 className="font-serif text-4xl font-medium tracking-tight text-[#1A1816] sm:text-5xl">
+        <h1 className="gh-text-gradient font-serif text-4xl font-medium tracking-tight sm:text-5xl">
           Nos actions caritatives
         </h1>
-        <p className="text-base leading-relaxed text-[#5C564E] sm:text-lg">
+        <p className="text-base leading-relaxed text-[#4B5A4F] sm:text-lg">
           Découvrez comment Green Hand Œuvre Caritative agit directement auprès des 12 écoles, de l’orphelinat Le Bon Berger et des élèves par des visites fraternelles et des remises solidaires.
         </p>
+        <div aria-hidden="true" className="gh-accent-line mt-6 h-[2px] w-28 rounded-full" />
       </header>
 
       <div className="mt-8 flex flex-wrap items-center gap-2 border-b border-[#E5DDD0] pb-6">
@@ -88,7 +89,7 @@ export function ActionsPage({ onNavigate }: ActionsPageProps) {
             animate={{ opacity: 1, y: 0 }}
             whileHover={{ y: -3 }}
             transition={{ duration: 0.3, delay: idx * 0.03, ease: [0.16, 1, 0.3, 1] }}
-            className="grid grid-cols-1 items-center gap-8 rounded-xl border border-[#E5DDD0] bg-gradient-to-br from-white via-[#FDFBF7] to-[#F5F9F6] p-6 shadow-xs transition-all duration-300 hover:border-[#0F4C29]/35 hover:shadow-md sm:p-8 lg:grid-cols-12"
+            className="gh-surface grid grid-cols-1 items-center gap-8 rounded-2xl border border-[#D5E1D8] p-6 shadow-[0_8px_28px_-18px_rgba(11,58,32,0.18)] transition-all duration-300 hover:border-[#1B7A43]/45 hover:shadow-[0_18px_38px_-20px_rgba(11,58,32,0.28)] sm:p-8 lg:grid-cols-12"
           >
             <div className="lg:col-span-5">
               <MediaFrame

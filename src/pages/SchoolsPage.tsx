@@ -46,16 +46,17 @@ export function SchoolsPage({ onNavigate }: SchoolsPageProps) {
         <span className="text-[#1A1816]">Écoles et orphelinat</span>
       </nav>
 
-      <header className="max-w-3xl space-y-4 border-b border-[#E5DDD0] pb-8">
-        <p className="text-xs font-medium tracking-wider text-[#B45309] uppercase">
+      <header className="max-w-3xl space-y-4 pb-8">
+        <p className="text-xs font-semibold tracking-wider text-[#B45309] uppercase">
           Éducation &amp; Solidarité · 12 écoles et l’orphelinat Le Bon Berger
         </p>
-        <h1 className="font-serif text-4xl font-medium tracking-tight text-[#1A1816] sm:text-5xl">
+        <h1 className="gh-text-gradient font-serif text-4xl font-medium tracking-tight sm:text-5xl">
           Écoles et orphelinat
         </h1>
-        <p className="text-base leading-relaxed text-[#5C564E] sm:text-lg">
+        <p className="text-base leading-relaxed text-[#4B5A4F] sm:text-lg">
           {REACH_SUMMARY.monthlySummary}
         </p>
+        <div aria-hidden="true" className="gh-accent-line mt-6 h-[2px] w-28 rounded-full" />
       </header>
 
       {/* Single rectangular photo frame illustrating all visited schools & orphanage collectively */}

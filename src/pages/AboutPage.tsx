@@ -38,16 +38,17 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
         <span className="text-[#1A1816]">À propos de Green Hand Œuvre Caritative</span>
       </nav>
 
-      <header className="max-w-3xl space-y-4 border-b border-[#E5DDD0] pb-8">
-        <p className="text-xs font-medium tracking-wider text-[#B45309] uppercase">
+      <header className="max-w-3xl space-y-4 pb-8">
+        <p className="text-xs font-semibold tracking-wider text-[#B45309] uppercase">
           Identité &amp; Vocation sociale
         </p>
-        <h1 className="font-serif text-4xl font-medium tracking-tight text-[#1A1816] sm:text-5xl">
+        <h1 className="gh-text-gradient font-serif text-4xl font-medium tracking-tight sm:text-5xl">
           À propos de Green Hand Œuvre Caritative
         </h1>
-        <p className="text-base leading-relaxed text-[#5C564E] sm:text-lg">
+        <p className="text-base leading-relaxed text-[#4B5A4F] sm:text-lg">
           {ABOUT_CONTENT.visionTitle}
         </p>
+        <div aria-hidden="true" className="gh-accent-line mt-6 h-[2px] w-28 rounded-full" />
       </header>
 
       <section className="mt-12 grid grid-cols-1 items-start gap-12 lg:grid-cols-12">

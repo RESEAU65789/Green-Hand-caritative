@@ -55,16 +55,17 @@ export function GalleryPage({ onNavigate }: GalleryPageProps) {
         <span className="text-[#1A1816]">Galerie</span>
       </nav>
 
-      <header className="max-w-3xl space-y-4 border-b border-[#E5DDD0] pb-8">
-        <p className="text-xs font-medium tracking-wider text-[#B45309] uppercase">
+      <header className="max-w-3xl space-y-4 pb-8">
+        <p className="text-xs font-semibold tracking-wider text-[#B45309] uppercase">
           Souvenirs &amp; Émotions sur le terrain
         </p>
-        <h1 className="font-serif text-4xl font-medium tracking-tight text-[#1A1816] sm:text-5xl">
+        <h1 className="gh-text-gradient font-serif text-4xl font-medium tracking-tight sm:text-5xl">
           Galerie photo &amp; vidéo
         </h1>
-        <p className="text-base leading-relaxed text-[#5C564E] sm:text-lg">
+        <p className="text-base leading-relaxed text-[#4B5A4F] sm:text-lg">
           Parcourez l’ensemble des photographies et des vidéos des visites de Green Hand Œuvre Caritative. Cliquez sur n’importe quel souvenir pour l’ouvrir en grand format.
         </p>
+        <div aria-hidden="true" className="gh-accent-line mt-6 h-[2px] w-28 rounded-full" />
       </header>
 
       {/* Filter tabs with gliding active gradient pill */}
@@ -111,7 +112,7 @@ export function GalleryPage({ onNavigate }: GalleryPageProps) {
               animate={{ opacity: 1, y: 0 }}
               whileHover={{ y: -3 }}
               transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-              className="rounded-xl border border-[#E5DDD0] bg-gradient-to-br from-white via-[#FDFBF7] to-[#F5F9F6] p-5 shadow-xs transition-all duration-300 hover:border-[#0F4C29]/35 hover:shadow-md sm:p-7"
+              className="gh-surface rounded-2xl border border-[#D5E1D8] p-5 shadow-[0_8px_28px_-18px_rgba(11,58,32,0.18)] transition-all duration-300 hover:border-[#1B7A43]/45 hover:shadow-[0_18px_38px_-20px_rgba(11,58,32,0.28)] sm:p-7"
             >
               {isPortrait ? (
                 <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
@@ -200,18 +201,19 @@ export function GalleryPage({ onNavigate }: GalleryPageProps) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-xs sm:p-6"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#062012]/88 p-4 backdrop-blur-md sm:p-6"
             onClick={() => setActiveIndex(null)}
           >
             <motion.div
-              initial={{ opacity: 0, scale: 0.96, y: 12 }}
+              initial={{ opacity: 0, scale: 0.95, y: 14 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96, y: 8 }}
-              transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
-              className="max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-xl border border-[#E5DDD0] bg-gradient-to-b from-[#FDFBF7] to-[#F7F3EA] p-5 shadow-2xl sm:p-8"
+              exit={{ opacity: 0, scale: 0.96, y: 10 }}
+              transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+              className="relative max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-2xl border border-[#CFE0D4] bg-gradient-to-b from-white via-[#FCFDF9] to-[#EFF6F1] p-5 shadow-2xl sm:p-8"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="flex items-start justify-between gap-4 border-b border-[#E5DDD0] pb-4">
+              <div aria-hidden="true" className="gh-accent-line absolute inset-x-0 top-0 h-[3px]" />
+              <div className="flex items-start justify-between gap-4 border-b border-[#D5E1D8] pb-4 pt-1">
                 <div>
                   <p className="text-xs font-medium text-[#B45309] tabular-nums">
                     {activeItem.figureNumber} · {activeItem.categoryLabel} · {activeIndex + 1} / {items.length}

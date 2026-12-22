@@ -3,14 +3,38 @@
 @theme {
   --font-serif: "Fraunces", Georgia, Cambria, "Times New Roman", serif;
   --font-sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  /* Green Hand Signature Palette */
+  --color-gh-deep: #062112;
+  --color-gh-forest: #0b3a20;
+  --color-gh-emerald: #0f4c29;
+  --color-gh-leaf: #1b7a43;
+  --color-gh-sprout: #289652;
+  --color-gh-mist: #eaf4ed;
+  --color-gh-dew: #f3f9f5;
+  --color-gh-ivory: #fcfbf7;
+  --color-gh-gold: #c27803;
+  --color-gh-amber: #d97706;
+  --color-gh-sun: #f6d57a;
+  --color-gh-ink: #141c16;
+  --color-gh-muted: #4b5a4f;
+  --color-gh-rule: #d5e1d8;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
-    background-color: #FDFBF7;
-    color: #1A1816;
+    background-color: #fcfbf7;
+    color: #141c16;
+  }
+
+  body {
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(40, 150, 82, 0.055), transparent 36%),
+      radial-gradient(circle at 88% 18%, rgba(217, 119, 6, 0.05), transparent 32%),
+      linear-gradient(180deg, #fcfbf7 0%, #f7faf7 52%, #f4f7f1 100%);
+    min-height: 100vh;
   }
 
   h1, h2, h3, .font-editorial {
@@ -21,9 +45,64 @@
 
   button, a, input, textarea, select {
     &:focus-visible {
-      outline: 2px solid #0F4C29;
+      outline: 2px solid #1b7a43;
       outline-offset: 2px;
     }
+  }
+}
+
+@layer utilities {
+  /* Signature Green Hand accent divider line */
+  .gh-accent-line {
+    background: linear-gradient(90deg, #0b3a20 0%, #1b7a43 45%, #289652 72%, #d97706 100%);
+  }
+
+  /* Green Hand primary button gradient */
+  .gh-btn-primary {
+    background: linear-gradient(135deg, #0b3a20 0%, #0f4c29 45%, #1d7f46 100%);
+    transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1),
+      filter 200ms ease;
+  }
+
+  .gh-btn-primary:hover {
+    filter: brightness(1.07);
+    box-shadow: 0 10px 24px -10px rgba(11, 58, 32, 0.52);
+  }
+
+  /* Green Hand soft surface gradient for cards */
+  .gh-surface {
+    background: linear-gradient(145deg, #ffffff 0%, #fcfdf9 55%, #eef6f0 100%);
+  }
+
+  /* Warm golden-emerald text gradient for brand & display highlights */
+  .gh-text-gradient {
+    background: linear-gradient(105deg, #082d18 0%, #0f4c29 48%, #21884b 88%, #b45309 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Smooth sunlit diagonal gleam sweep on photo hover */
+  .gh-photo-sheen::after {
+    content: "";
+    position: absolute;
+    inset: -20%;
+    pointer-events: none;
+    background: linear-gradient(
+      115deg,
+      transparent 32%,
+      rgba(255, 248, 220, 0.24) 48%,
+      rgba(255, 255, 255, 0.08) 54%,
+      transparent 68%
+    );
+    transform: translateX(-110%);
+    transition: transform 750ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .group:hover .gh-photo-sheen::after,
+  .gh-photo-sheen:hover::after {
+    transform: translateX(110%);
   }
 }
 

@@ -41,9 +41,9 @@ export function SiteChrome({ currentPage, onNavigate, children }: SiteChromeProp
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-gradient-to-b from-[#FDFBF7] via-[#FDFBF7] to-[#F7F3EA] text-[#1A1816]">
+    <div className="flex min-h-screen flex-col text-[#141C16]">
       {/* Strict 3-zone Top Bar Contract */}
-      <header className="sticky top-0 z-40 border-b border-[#E5DDD0] bg-[#FDFBF7]/90 backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b border-[#D5E1D8]/80 bg-[#FCFBF7]/88 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-8 px-6">
           {/* Zone 1: Brand wordmark */}
           <a
@@ -53,7 +53,7 @@ export function SiteChrome({ currentPage, onNavigate, children }: SiteChromeProp
               handleSelectPage('accueil');
             }}
             aria-label="Green Hand Œuvre Caritative — Retour à l'accueil"
-            className="bg-gradient-to-r from-[#0A361D] via-[#0F4C29] to-[#1D7845] bg-clip-text font-serif text-lg font-semibold tracking-tight text-transparent whitespace-nowrap shrink-0 transition-opacity duration-200 hover:opacity-85 sm:text-2xl"
+            className="gh-text-gradient font-serif text-lg font-semibold tracking-tight whitespace-nowrap shrink-0 transition-opacity duration-200 hover:opacity-85 sm:text-2xl"
           >
             {SITE_IDENTITY.brandName}
           </a>
@@ -131,7 +131,7 @@ export function SiteChrome({ currentPage, onNavigate, children }: SiteChromeProp
         <motion.div
           aria-hidden="true"
           style={{ scaleX }}
-          className="h-[2px] w-full origin-left bg-gradient-to-r from-[#0F4C29] via-[#228B4E] to-[#D97706]"
+          className="gh-accent-line h-[3px] w-full origin-left"
         />
 
         <AnimatePresence>
@@ -177,20 +177,30 @@ export function SiteChrome({ currentPage, onNavigate, children }: SiteChromeProp
 
       <main className="flex-1">{children}</main>
 
-      <footer className="border-t border-[#E5DDD0] bg-gradient-to-b from-[#F6F0E6] to-[#EDE5D6]">
-        <div className="mx-auto max-w-6xl px-6 py-14">
+      <footer className="relative overflow-hidden bg-gradient-to-br from-[#051D10] via-[#0B3A20] to-[#135E34] text-[#FCFBF7]">
+        <div aria-hidden="true" className="gh-accent-line h-[3px] w-full" />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 right-0 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(246,213,122,0.14),transparent_68%)]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-24 left-0 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(40,150,82,0.22),transparent_68%)]"
+        />
+
+        <div className="relative mx-auto max-w-6xl px-6 py-14">
           <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
             <div className="space-y-3 md:col-span-5">
-              <p className="bg-gradient-to-r from-[#0A361D] via-[#0F4C29] to-[#1D7845] bg-clip-text font-serif text-2xl font-semibold text-transparent">
+              <p className="bg-gradient-to-r from-[#FCFBF7] via-[#E8F5EC] to-[#F6D57A] bg-clip-text font-serif text-2xl font-semibold text-transparent">
                 {SITE_IDENTITY.brandName}
               </p>
-              <p className="max-w-sm text-sm leading-relaxed text-[#5C564E]">
+              <p className="max-w-sm text-sm leading-relaxed text-[#E3EFE6]/82">
                 {SITE_IDENTITY.independenceNote}
               </p>
             </div>
 
             <div className="space-y-3 md:col-span-4">
-              <p className="text-xs font-medium tracking-wider text-[#5C564E] uppercase">
+              <p className="text-xs font-semibold tracking-wider text-[#F6D57A] uppercase">
                 Rubriques du site
               </p>
               <ul className="grid grid-cols-1 gap-2 text-sm sm:grid-cols-2">
@@ -202,7 +212,7 @@ export function SiteChrome({ currentPage, onNavigate, children }: SiteChromeProp
                         e.preventDefault();
                         handleSelectPage(item.id);
                       }}
-                      className="text-[#1A1816] transition-colors hover:text-[#0F4C29]"
+                      className="text-[#FCFBF7]/88 transition-colors hover:text-[#F6D57A]"
                     >
                       {item.label}
                     </a>
@@ -212,43 +222,43 @@ export function SiteChrome({ currentPage, onNavigate, children }: SiteChromeProp
             </div>
 
             <div className="space-y-3 md:col-span-3">
-              <p className="text-xs font-medium tracking-wider text-[#5C564E] uppercase">
+              <p className="text-xs font-semibold tracking-wider text-[#F6D57A] uppercase">
                 Prise de contact
               </p>
-              <p className="text-sm leading-relaxed text-[#5C564E]">
+              <p className="text-sm leading-relaxed text-[#E3EFE6]/82">
                 Échangez avec notre équipe pour soutenir une école ou en savoir plus sur nos visites.
               </p>
               <div className="flex flex-col gap-2">
                 {OFFICIAL_CONTACT.addressLabel && (
-                  <p className="inline-flex items-center gap-2 text-sm text-[#5C564E]">
-                    <MapPin className="h-4 w-4 shrink-0 text-[#0F4C29]" aria-hidden="true" />
+                  <p className="inline-flex items-center gap-2 text-sm text-[#E3EFE6]/88">
+                    <MapPin className="h-4 w-4 shrink-0 text-[#F6D57A]" aria-hidden="true" />
                     <span>{OFFICIAL_CONTACT.addressLabel}</span>
                   </p>
                 )}
                 {OFFICIAL_CONTACT.phone && (
                   <a
                     href={`tel:${OFFICIAL_CONTACT.phone.replace(/\s+/g, '')}`}
-                    className="inline-flex items-center gap-2 text-sm font-semibold text-[#0F4C29] tabular-nums transition-colors hover:text-[#166534]"
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-[#FCFBF7] tabular-nums transition-colors hover:text-[#F6D57A]"
                   >
-                    <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <Phone className="h-4 w-4 shrink-0 text-[#F6D57A]" aria-hidden="true" />
                     <span>{OFFICIAL_CONTACT.phone}</span>
                   </a>
                 )}
                 {OFFICIAL_CONTACT.email && (
                   <a
                     href={`mailto:${OFFICIAL_CONTACT.email}`}
-                    className="inline-flex items-center gap-2 break-all text-sm font-medium text-[#0F4C29] transition-colors hover:text-[#166534]"
+                    className="inline-flex items-center gap-2 break-all text-sm font-medium text-[#FCFBF7] transition-colors hover:text-[#F6D57A]"
                   >
-                    <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <Mail className="h-4 w-4 shrink-0 text-[#F6D57A]" aria-hidden="true" />
                     <span>{OFFICIAL_CONTACT.email}</span>
                   </a>
                 )}
               </div>
-              <div>
+              <div className="pt-1">
                 <button
                   type="button"
                   onClick={() => handleSelectPage('contact')}
-                  className="inline-flex items-center text-sm font-medium text-[#0F4C29] underline underline-offset-4 transition-colors hover:text-[#166534]"
+                  className="inline-flex items-center text-sm font-medium text-[#F6D57A] underline underline-offset-4 transition-colors hover:text-white"
                 >
                   Accéder à la page Contact
                 </button>
@@ -256,9 +266,9 @@ export function SiteChrome({ currentPage, onNavigate, children }: SiteChromeProp
             </div>
           </div>
 
-          <div className="mt-12 flex flex-col gap-2 border-t border-[#D6CEBE] pt-6 text-xs text-[#5C564E] sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-12 flex flex-col gap-2 border-t border-white/15 pt-6 text-xs text-[#D6E6DA]/78 sm:flex-row sm:items-center sm:justify-between">
             <p>© {new Date().getFullYear()} Green Hand Œuvre Caritative — Solidarité et éducation.</p>
-            <p>Action sociale de terrain · Soutien aux établissements scolaires.</p>
+            <p>Action sociale de terrain · 12 écoles et orphelinat Le Bon Berger.</p>
           </div>
         </div>
       </footer>

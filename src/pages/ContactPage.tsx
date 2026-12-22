@@ -84,16 +84,17 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
         <span className="text-[#1A1816]">Contact</span>
       </nav>
 
-      <header className="max-w-3xl space-y-4 border-b border-[#E5DDD0] pb-8">
-        <p className="text-xs font-medium tracking-wider text-[#B45309] uppercase">
+      <header className="max-w-3xl space-y-4 pb-8">
+        <p className="text-xs font-semibold tracking-wider text-[#B45309] uppercase">
           Échanges &amp; Renseignements
         </p>
-        <h1 className="font-serif text-4xl font-medium tracking-tight text-[#1A1816] sm:text-5xl">
+        <h1 className="gh-text-gradient font-serif text-4xl font-medium tracking-tight sm:text-5xl">
           Contact
         </h1>
-        <p className="text-base leading-relaxed text-[#5C564E] sm:text-lg">
+        <p className="text-base leading-relaxed text-[#4B5A4F] sm:text-lg">
           Prenez contact avec l’équipe de Green Hand Œuvre Caritative pour toute question relative à ses œuvres caritatives, aux établissements scolaires accompagnés ou aux partenariats sociaux.
         </p>
+        <div aria-hidden="true" className="gh-accent-line mt-6 h-[2px] w-28 rounded-full" />
       </header>
 
       <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-12">
