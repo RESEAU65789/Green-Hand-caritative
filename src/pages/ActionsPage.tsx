@@ -13,7 +13,7 @@ const FILTER_TABS: { id: 'all' | ActionCategory; label: string }[] = [
   { id: 'all', label: 'Toutes les actions' },
   { id: 'distributions', label: 'Distributions & Joie' },
   { id: 'rencontres', label: 'Rencontres locales' },
-  { id: 'solidarite', label: 'Structures d’accueil' },
+  { id: 'solidarite', label: 'Orphelinat Le Bon Berger' },
   { id: 'education', label: 'Soutien à l’éducation' },
 ];
 
@@ -47,7 +47,7 @@ export function ActionsPage({ onNavigate }: ActionsPageProps) {
           Nos actions caritatives
         </h1>
         <p className="text-base leading-relaxed text-[#5C564E] sm:text-lg">
-          Découvrez comment Green Hand Œuvre Caritative agit directement auprès des établissements scolaires, des structures d’accueil et des élèves par des visites fraternelles et des remises solidaires.
+          Découvrez comment Green Hand Œuvre Caritative agit directement auprès des 12 écoles, de l’orphelinat Le Bon Berger et des élèves par des visites fraternelles et des remises solidaires.
         </p>
       </header>
 

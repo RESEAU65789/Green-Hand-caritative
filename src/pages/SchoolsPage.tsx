@@ -3,6 +3,7 @@ import { motion } from 'motion/react';
 import { ArrowRight, MapPin, Users } from 'lucide-react';
 import { PageId } from '../types/greenland';
 import { REACH_SUMMARY, SCHOOLS_DIRECTORY } from '../data/greenlandContent';
+import { SchoolsCollageFrame } from '../components/SchoolsCollageFrame';
 
 interface SchoolsPageProps {
   onNavigate: (page: PageId) => void;
@@ -11,12 +12,25 @@ interface SchoolsPageProps {
 export function SchoolsPage({ onNavigate }: SchoolsPageProps) {
   const [locationFilter, setLocationFilter] = useState<string>('Toutes');
 
-  const filterOptions = ['Toutes', 'Basse', 'Bafoussam', 'Souza', 'Structure d’accueil'];
+  const filterOptions = [
+    'Toutes',
+    'Bafoussam',
+    'Basse',
+    'Bakassa',
+    'Souza',
+    'Miang',
+    'Orphelinat',
+  ];
 
   const visibleSchools = SCHOOLS_DIRECTORY.filter((school) => {
     if (locationFilter === 'Toutes') return true;
     return school.location === locationFilter;
   });
+
+  const totalEffectif = visibleSchools.reduce(
+    (sum, school) => sum + (school.reachedCount ?? 0),
+    0
+  );
 
   return (
     <div className="mx-auto max-w-6xl px-6 py-12 lg:py-16">
@@ -29,20 +43,25 @@ export function SchoolsPage({ onNavigate }: SchoolsPageProps) {
           Accueil
         </button>
         <span aria-hidden="true">/</span>
-        <span className="text-[#1A1816]">Nos écoles</span>
+        <span className="text-[#1A1816]">Écoles et orphelinat</span>
       </nav>
 
       <header className="max-w-3xl space-y-4 border-b border-[#E5DDD0] pb-8">
         <p className="text-xs font-medium tracking-wider text-[#B45309] uppercase">
-          Éducation · Établissements et structures visités
+          Éducation &amp; Solidarité · 12 écoles et l’orphelinat Le Bon Berger
         </p>
         <h1 className="font-serif text-4xl font-medium tracking-tight text-[#1A1816] sm:text-5xl">
-          Nos écoles et structures d’accueil
+          Écoles et orphelinat
         </h1>
         <p className="text-base leading-relaxed text-[#5C564E] sm:text-lg">
           {REACH_SUMMARY.monthlySummary}
         </p>
       </header>
+
+      {/* Single rectangular photo frame illustrating all visited schools & orphanage collectively */}
+      <section className="mt-10">
+        <SchoolsCollageFrame />
+      </section>
 
       {/* Location filter with gliding gradient indicator */}
       <div className="mt-8 flex flex-wrap items-center gap-2 border-b border-[#E5DDD0] pb-6">
@@ -73,8 +92,34 @@ export function SchoolsPage({ onNavigate }: SchoolsPageProps) {
         })}
       </div>
 
+      {/* Dynamic text-only summary */}
+      <div className="mt-8 flex flex-col justify-between gap-3 rounded-xl border border-[#D8E5DC] bg-gradient-to-r from-[#EFF6F2] via-[#FDFBF7] to-[#FBF5E9] px-6 py-5 sm:flex-row sm:items-center">
+        <div>
+          <p className="text-xs font-medium tracking-wider text-[#B45309] uppercase">
+            {locationFilter === 'Toutes'
+              ? '12 écoles et orphelinat Le Bon Berger'
+              : `Secteur : ${locationFilter}`}
+          </p>
+          <p className="mt-1 font-serif text-xl font-medium text-[#1A1816] sm:text-2xl">
+            {locationFilter === 'Toutes'
+              ? '12 écoles et 1 orphelinat (Le Bon Berger)'
+              : `${visibleSchools.length} ${
+                  visibleSchools.length > 1 ? 'établissements' : 'établissement'
+                }`}
+          </p>
+        </div>
+        <div className="sm:text-right">
+          <p className="text-xs font-medium tracking-wider text-[#5C564E] uppercase">
+            Effectif cumulé
+          </p>
+          <p className="mt-1 font-serif text-2xl font-semibold text-[#0F4C29] tabular-nums sm:text-3xl">
+            {totalEffectif.toLocaleString('fr-FR')} enfants et élèves
+          </p>
+        </div>
+      </div>
+
       {/* Text-only institutional ledger */}
-      <div className="mt-10 divide-y divide-[#E5DDD0] overflow-hidden rounded-xl border border-[#E5DDD0] bg-gradient-to-b from-white to-[#FCFBF8] shadow-xs">
+      <div className="mt-8 divide-y divide-[#E5DDD0] overflow-hidden rounded-xl border border-[#E5DDD0] bg-gradient-to-b from-white to-[#FCFBF8] shadow-xs">
         {visibleSchools.map((school, idx) => (
           <motion.article
             key={school.id}
@@ -108,15 +153,11 @@ export function SchoolsPage({ onNavigate }: SchoolsPageProps) {
                 <div className="space-y-1">
                   <p className="inline-flex items-center gap-2 font-serif text-2xl font-semibold text-[#0F4C29] tabular-nums sm:text-3xl">
                     <Users className="h-4 w-4 shrink-0 sm:hidden" aria-hidden="true" />
-                    <span>
-                      {school.reachedCount} {school.reachedUnit}
-                    </span>
+                    <span>Effectif : {school.reachedCount}</span>
                   </p>
-                  {school.boysCount !== undefined && school.girlsCount !== undefined && (
-                    <p className="text-sm text-[#5C564E] tabular-nums">
-                      {school.boysCount} garçons · {school.girlsCount} filles
-                    </p>
-                  )}
+                  <p className="text-xs text-[#5C564E] uppercase tracking-wider">
+                    {school.reachedUnit}
+                  </p>
                 </div>
               ) : (
                 <p className="text-sm font-medium text-[#5C564E]">

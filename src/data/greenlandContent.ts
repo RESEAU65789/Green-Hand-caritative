@@ -1,8 +1,8 @@
 import {
   CharityAction,
   GalleryItem,
+  ObjectiveItem,
   OfficialContactInfo,
-  RealizationEntry,
   SchoolEntry,
   ValueItem,
 } from '../types/greenland';
@@ -30,6 +30,12 @@ export const FIELD_MEDIA = {
   volunteerFacingStudents: '/assets/aistudio/IMG-20261215-WA0069_ad8c4782.jpg',
   ruralSchoolGiftsRaised: '/assets/aistudio/IMG-20261215-WA0072_53c330cf.jpg',
   cheerfulBannersCourtyard: '/assets/aistudio/IMG-20261215-WA0084_6d1369c3.jpg',
+  // Lot 3
+  preschoolMerciVideo: '/assets/aistudio/VID-20261120-WA0081_efe5822c.mp4',
+  toddlerHopefulPortrait: '/assets/aistudio/IMG-20261222-WA0012_21f7c333.jpg',
+  birthdayCakeCelebration: '/assets/aistudio/IMG-20261215-WA0044_55a3fdd3.jpg',
+  palmTreesBlueUniforms: '/assets/aistudio/IMG-20261120-WA0078_1__cb4766e8.jpg',
+  pinkUniformsCourtyard: '/assets/aistudio/IMG-20261120-WA0074_3fa771de.jpg',
 } as const;
 
 export const SITE_IDENTITY = {
@@ -46,8 +52,8 @@ export const SITE_IDENTITY = {
 
 export const REACH_SUMMARY = {
   monthlySummary:
-    'Ces établissements font partie des quelque douze établissements scolaires et structures d’accueil visités au cours de ce mois, notamment à Basse, Bafoussam et Souza.',
-  featuredRegions: 'Basse · Bafoussam · Souza',
+    'Retrouvez les 12 écoles et l’orphelinat Le Bon Berger visités à Bafoussam, Basse, Bakassa, Souza et Miang, représentant un effectif cumulé de 1 583 enfants et élèves.',
+  featuredRegions: 'Bafoussam · Basse · Bakassa · Souza · Miang',
 } as const;
 
 export const ABOUT_CONTENT = {
@@ -82,12 +88,62 @@ export const ABOUT_CONTENT = {
         'Revenir, tisser des liens sincères avec les communautés et rester proches de celles et ceux qui portent l’enfance.',
     },
   ] satisfies ValueItem[],
+  objectivesIntro:
+    'Pas de promesses abstraites ni de grands slogans : chacun de nos objectifs est né d’un regard croisé, d’une cour d’école habitée et de la volonté de rester fidèles à ce que nous vivons sur le terrain.',
+  objectivesSignature:
+    'Parce que chez Green Hand Œuvre Caritative, chaque objectif porte d’abord le visage et le prénom d’un enfant.',
   objectives: [
-    'Poursuivre nos visites de cœur au plus près des écoles et des structures d’accueil.',
-    'Offrir des moments de partage et de joie qui restent dans la mémoire des enfants.',
-    'Entourer chaque jeune d’attention, de respect et d’encouragements pour son parcours.',
-    'Faire rayonner ces visages et ces paroles de gratitude pour éveiller davantage de solidarité.',
-  ],
+    {
+      index: '01',
+      focusLabel: 'Fidélité & présence',
+      horizon: 'Bafoussam · Basse · Bakassa · Souza · Miang',
+      title: 'Revenir, là où un visage nous attend déjà',
+      description:
+        'Green Hand Œuvre Caritative ne veut pas être le simple passage d’un matin. Nous choisissons de revenir dans les écoles et à l’orphelinat Le Bon Berger où des liens sincères sont nés, afin que chaque enfant et chaque famille sentent qu’une main tendue reste fidèle dans le temps.',
+      promise: 'Transformer chaque première rencontre en lien durable.',
+      iconKey: 'heartHandshake',
+    },
+    {
+      index: '02',
+      focusLabel: 'Écoute & tendresse',
+      horizon: 'Rencontres individuelles & accueil',
+      title: 'Prendre le temps de s’asseoir à hauteur d’enfant',
+      description:
+        'Avant les photos et les applaudissements, il y a un enfant timide qui cherche un regard doux, un aîné qui serre tendrement le plus petit contre lui. Nous voulons préserver cette qualité d’écoute qui rassure, console et redonne confiance.',
+      promise: 'Ne jamais presser un sourire : lui laisser le temps d’éclore.',
+      iconKey: 'ear',
+    },
+    {
+      index: '03',
+      focusLabel: 'Dignité & inclusion',
+      horizon: 'Filles & garçons · Sans aucune distinction',
+      title: 'Veiller à ce qu’aucun enfant ne reste au bord du chemin',
+      description:
+        'Dans chaque cour d’école comme dans chaque salle de classe, chaque fille et chaque garçon mérite exactement la même place au soleil, le même respect et la même part de joie partagée, quelles que soient son histoire ou ses fragilités.',
+      promise: 'Faire de l’égalité des sourires une exigence de chaque visite.',
+      iconKey: 'users',
+    },
+    {
+      index: '04',
+      focusLabel: 'Écoles & vocations',
+      horizon: 'Directeurs, enseignants & communautés',
+      title: 'Honorer celles et ceux qui portent les classes au quotidien',
+      description:
+        'Une école tient debout grâce à la patience des enseignantes, au dévouement des directeurs et au courage des communautés locales. Nous avons à cœur de saluer leur travail, d’écouter leur réalité et de nourrir ensemble la fierté d’apprendre.',
+      promise: 'Marcher main dans la main avec les bâtisseurs de l’ombre.',
+      iconKey: 'graduationCap',
+    },
+    {
+      index: '05',
+      focusLabel: 'Mémoire & élan collectif',
+      horizon: 'Voix d’enfants & solidarité élargie',
+      title: 'Faire rayonner la gratitude entendue dans les cours d’école',
+      description:
+        'Leurs chants du matin, leurs bras levés sous les manguiers et ce « Merci ! » lancé à l’unisson ne doivent pas s’éteindre à la sortie du portail. Nous partageons ces instants vrais pour toucher d’autres cœurs et faire grandir l’élan de solidarité.',
+      promise: 'Éveiller les consciences par la beauté simple de ces visages.',
+      iconKey: 'sun',
+    },
+  ] satisfies ObjectiveItem[],
 } as const;
 
 export const CHARITY_ACTIONS: CharityAction[] = [
@@ -127,15 +183,15 @@ export const CHARITY_ACTIONS: CharityAction[] = [
     id: 'action-solidarite-foyers',
     index: '03',
     category: 'solidarite',
-    categoryLabel: 'Solidarité & Structures d’accueil',
-    title: 'Visites chaleureuses auprès des plus jeunes',
+    categoryLabel: 'Solidarité & Orphelinat',
+    title: 'Visites chaleureuses à l’orphelinat Le Bon Berger',
     summary:
       'Présence attentive auprès des enfants accueillis et des tout-petits, dans une atmosphère familiale faite de tendresse, d’écoute et de proximité.',
     emotionNote:
       'Un moment de partage tout en douceur avec chaque enfant.',
     imageUrl: FIELD_MEDIA.orphanageChildrenGroup,
     imageAlt:
-      'Enfants réunis lors d’une visite chaleureuse au sein d’une structure d’accueil',
+      'Enfants réunis lors d’une visite chaleureuse à l’orphelinat Le Bon Berger',
     imageAspect: '9:16',
     imagePosition: 'top',
   },
@@ -159,26 +215,22 @@ export const CHARITY_ACTIONS: CharityAction[] = [
 
 export const SCHOOLS_DIRECTORY: SchoolEntry[] = [
   {
-    id: 'ecole-publique-basse',
+    id: 'diligent-bilingual-college',
     index: '01',
-    name: 'École publique de Basse',
-    location: 'Basse',
-    typeLabel: 'École publique',
-    reachedCount: 120,
-    reachedUnit: 'enfants touchés',
-    boysCount: 59,
-    girlsCount: 61,
+    name: 'Diligent Bilingual College (General and Technical Education)',
+    location: 'Bafoussam',
+    typeLabel: 'Collège bilingue',
+    reachedCount: 62,
+    reachedUnit: 'élèves touchés',
   },
   {
-    id: 'orphelinat-bon-berger',
+    id: 'diligent-bilingual-school-bafoussam',
     index: '02',
-    name: 'Orphelinat Le Bon Berger',
-    location: 'Structure d’accueil',
-    typeLabel: 'Orphelinat',
-    reachedCount: 65,
-    reachedUnit: 'enfants touchés',
-    boysCount: 40,
-    girlsCount: 25,
+    name: 'Diligent Bilingual School',
+    location: 'Bafoussam',
+    typeLabel: 'Établissement bilingue',
+    reachedCount: 304,
+    reachedUnit: 'élèves touchés',
   },
   {
     id: 'cetic-basse',
@@ -188,113 +240,160 @@ export const SCHOOLS_DIRECTORY: SchoolEntry[] = [
     typeLabel: 'Enseignement technique',
     reachedCount: 28,
     reachedUnit: 'élèves touchés',
-    boysCount: 13,
-    girlsCount: 15,
   },
   {
-    id: 'eec-basse',
+    id: 'ecole-publique-basse',
     index: '04',
-    name: 'EEC de Basse',
+    name: 'École publique de Basse',
     location: 'Basse',
-    typeLabel: 'Établissement scolaire',
-    reachedCount: 84,
+    typeLabel: 'École publique',
+    reachedCount: 120,
     reachedUnit: 'élèves touchés',
   },
   {
-    id: 'diligent-bilingual-school',
+    id: 'orphelinat-bon-berger',
     index: '05',
-    name: 'Diligent Bilingual School',
-    location: 'Bafoussam',
-    typeLabel: 'Établissement bilingue',
-    reachedCount: 304,
-    reachedUnit: 'élèves touchés',
-    boysCount: 150,
-    girlsCount: 154,
+    name: 'Orphelinat Le Bon Berger',
+    location: 'Orphelinat',
+    typeLabel: 'Orphelinat',
+    reachedCount: 65,
+    reachedUnit: 'enfants touchés',
   },
   {
-    id: 'diligent-bilingual-college',
+    id: 'ecole-basse-2',
     index: '06',
-    name: 'Diligent Bilingual College',
-    location: 'Bafoussam',
-    typeLabel: 'Collège',
-    reachedCount: 62,
+    name: 'École de Basse 2',
+    location: 'Basse',
+    typeLabel: 'École primaire',
+    reachedCount: 188,
     reachedUnit: 'élèves touchés',
-    boysCount: 31,
-    girlsCount: 31,
   },
   {
-    id: 'ecole-plein-evangile-souza',
+    id: 'ecole-publique-bakassa-1',
     index: '07',
-    name: 'École du Plein Évangile',
+    name: 'École publique de Bakassa 1',
+    location: 'Bakassa',
+    typeLabel: 'École publique',
+    reachedCount: 130,
+    reachedUnit: 'élèves touchés',
+  },
+  {
+    id: 'ecole-mission-catholique-bakassa',
+    index: '08',
+    name: 'École mission catholique de Bakassa',
+    location: 'Bakassa',
+    typeLabel: 'École confessionnelle',
+    reachedCount: 30,
+    reachedUnit: 'élèves touchés',
+  },
+  {
+    id: 'lycee-bilingue-bakassa',
+    index: '09',
+    name: 'Lycée bilingue de Bakassa',
+    location: 'Bakassa',
+    typeLabel: 'Lycée bilingue',
+    reachedCount: 60,
+    reachedUnit: 'élèves touchés',
+  },
+  {
+    id: 'ecole-maternelle-souza',
+    index: '10',
+    name: 'École maternelle de Souza',
     location: 'Souza',
+    typeLabel: 'École maternelle',
+    reachedCount: 60,
+    reachedUnit: 'élèves touchés',
+  },
+  {
+    id: 'ecole-publique-souza-groupe-1',
+    index: '11',
+    name: 'École publique de Souza Groupe 1',
+    location: 'Souza',
+    typeLabel: 'École publique',
+    reachedCount: 234,
+    reachedUnit: 'élèves touchés',
+  },
+  {
+    id: 'ecole-publique-souza-groupe-2',
+    index: '12',
+    name: 'École publique de Souza Groupe 2',
+    location: 'Souza',
+    typeLabel: 'École publique',
+    reachedCount: 234,
+    reachedUnit: 'élèves touchés',
+  },
+  {
+    id: 'ecole-miang',
+    index: '13',
+    name: 'École de Miang',
+    location: 'Miang',
     typeLabel: 'Établissement scolaire',
+    reachedCount: 68,
+    reachedUnit: 'élèves touchés',
   },
 ];
 
-export const REALIZATIONS_ARCHIVE: RealizationEntry[] = [
+export interface SchoolOverviewPhoto {
+  url: string;
+  alt: string;
+  orientation: 'landscape' | 'portrait';
+  position?: 'top' | 'center';
+}
+
+export const SCHOOL_OVERVIEW_PHOTOS: SchoolOverviewPhoto[] = [
   {
-    id: 'realisation-discours-bienvenue',
-    index: '01',
-    title: 'Discours d’accueil et chant d’émotion des élèves',
-    dateLabel: 'Visite sur le terrain',
-    locationLabel: 'Cour d’établissement scolaire',
-    description:
-      'Dans la cour baignée de soleil, les élèves ont accueilli l’équipe par un discours vibrant de gratitude, saluant l’attachement à l’éducation et à l’avenir des enfants.',
-    emotionQuote:
-      '« Que votre passage dans notre école soit agréable et rempli de belles émotions. Merci ! »',
-    imageUrl: FIELD_MEDIA.volunteerFacingStudents,
-    imageAlt: 'Élèves réunis en rangs dans la cour pour accueillir les visiteurs',
-    imageAspect: '9:16',
-    imagePosition: 'top',
-    videoUrl: FIELD_MEDIA.welcomeSpeechVideo,
+    url: FIELD_MEDIA.palmTreesBlueUniforms,
+    alt: 'Élèves en uniforme bleu réunis sous les palmiers avec l’équipe Green Hand Œuvre Caritative',
+    orientation: 'landscape',
+    position: 'top',
   },
   {
-    id: 'realisation-salle-classe',
-    index: '02',
-    title: 'Remise solidaire et remerciements en salle de classe',
-    dateLabel: 'Visite scolaire',
-    locationLabel: 'En salle de classe',
-    description:
-      'Une distribution calme et attentionnée en salle de classe, où chaque enfant a reçu son présent des mains des encadrantes avant un grand merci prononcé à l’unisson.',
-    emotionQuote:
-      'Des dizaines de jeunes voix unies dans un moment de gratitude inoubliable.',
-    imageUrl: FIELD_MEDIA.classroomVolunteerSmile,
-    imageAlt:
-      'Membre de l’équipe et élèves souriants en salle de classe avec leurs présents',
-    imageAspect: '16:9',
-    imagePosition: 'top',
-    videoUrl: FIELD_MEDIA.classroomDistributionVideo,
+    url: FIELD_MEDIA.pinkUniformsCourtyard,
+    alt: 'Jeunes enfants en uniforme rose rassemblés dans la cour avec l’équipe et les responsables locaux',
+    orientation: 'landscape',
+    position: 'top',
   },
   {
-    id: 'realisation-cour-joie',
-    index: '03',
-    title: 'Célébrations et distributions en plein air',
-    dateLabel: 'Visites sur le terrain',
-    locationLabel: 'Cours d’école',
-    description:
-      'Des rassemblements pleins d’enthousiasme dans les cours d’école, marqués par des bras levés, des chants et la présence chaleureuse des enseignants.',
-    emotionQuote:
-      'L’enthousiasme spontané des enfants transforme chaque rencontre en souvenir lumineux.',
-    imageUrl: FIELD_MEDIA.cheerfulBannersCourtyard,
-    imageAlt:
-      'Élèves brandissant leurs présents dans la cour lors de la visite',
-    imageAspect: '4:3',
-    imagePosition: 'top',
+    url: FIELD_MEDIA.yellowUniformCourtyard,
+    alt: 'Grand rassemblement d’élèves dans une cour d’école en plein air',
+    orientation: 'landscape',
+    position: 'top',
   },
   {
-    id: 'realisation-proximite',
-    index: '04',
-    title: 'Moments de proximité et d’écoute auprès des plus jeunes',
-    dateLabel: 'Visites sociales',
-    locationLabel: 'Accueil et échanges',
-    description:
-      'Au-delà des grands rassemblements, l’équipe accorde une attention particulière à l’écoute de chaque enfant et à la chaleur humaine des échanges.',
-    emotionQuote:
-      'La solidarité prend tout son sens dans la douceur et l’attention portée à chacun.',
-    imageUrl: FIELD_MEDIA.volunteerListeningChild,
-    imageAlt: 'Temps d’écoute attentive auprès d’une jeune enfant lors d’une visite',
-    imageAspect: '9:16',
-    imagePosition: 'top',
+    url: FIELD_MEDIA.cheerfulBannersCourtyard,
+    alt: 'Élèves levant leurs présents avec enthousiasme lors d’une visite solidaire',
+    orientation: 'landscape',
+    position: 'top',
+  },
+  {
+    url: FIELD_MEDIA.miangCelebrationWide,
+    alt: 'Large groupe d’enfants souriants rassemblés à l’ombre des arbres',
+    orientation: 'landscape',
+    position: 'center',
+  },
+  {
+    url: FIELD_MEDIA.ruralSchoolGiftsRaised,
+    alt: 'Équipe et responsables devant une cour d’élèves levant les bras en signe de joie',
+    orientation: 'landscape',
+    position: 'top',
+  },
+  {
+    url: FIELD_MEDIA.birthdayCakeCelebration,
+    alt: 'Moment de fête et de partage autour d’un gâteau entouré d’enfants souriants',
+    orientation: 'portrait',
+    position: 'top',
+  },
+  {
+    url: FIELD_MEDIA.toddlerHopefulPortrait,
+    alt: 'Portrait plein de tendresse d’un tout-petit levant les yeux vers l’objectif',
+    orientation: 'portrait',
+    position: 'top',
+  },
+  {
+    url: FIELD_MEDIA.orphanageChildrenGroup,
+    alt: 'Enfants réunis dans un moment de fraternité et de douceur',
+    orientation: 'portrait',
+    position: 'top',
   },
 ];
 
@@ -323,6 +422,19 @@ export const GALLERY_SLOTS: GalleryItem[] = [
     mediaType: 'video',
     mediaUrl: FIELD_MEDIA.classroomDistributionVideo,
     posterUrl: FIELD_MEDIA.classroomVolunteerSmile,
+    aspectRatio: '9:16',
+  },
+  {
+    id: 'gal-video-merci-petits',
+    figureNumber: 'Vidéo 03',
+    category: 'video',
+    categoryLabel: 'Vidéo terrain',
+    title: '« Merci Green Hand ! » — La joie des tout-petits',
+    caption:
+      'Des dizaines de tout-petits en uniforme bleu et jaune crient leur merci en chœur, entourés de leurs encadrantes, de la direction et de l’équipe sur place.',
+    mediaType: 'video',
+    mediaUrl: FIELD_MEDIA.preschoolMerciVideo,
+    posterUrl: FIELD_MEDIA.pinkUniformsCourtyard,
     aspectRatio: '9:16',
   },
   {
@@ -507,14 +619,66 @@ export const GALLERY_SLOTS: GalleryItem[] = [
     aspectRatio: '9:16',
     imagePosition: 'top',
   },
+  {
+    id: 'gal-palmiers-bleus',
+    figureNumber: 'Photo 15',
+    category: 'ecoles',
+    categoryLabel: 'Rencontres scolaires',
+    title: 'Sous les palmiers, un moment d’unité avec les élèves',
+    caption:
+      'Élèves en uniforme bleu, responsable local et équipe Green Hand Œuvre Caritative réunis devant les collines verdoyantes.',
+    mediaType: 'image',
+    mediaUrl: FIELD_MEDIA.palmTreesBlueUniforms,
+    aspectRatio: '4:3',
+    imagePosition: 'top',
+  },
+  {
+    id: 'gal-uniformes-roses',
+    figureNumber: 'Photo 16',
+    category: 'ecoles',
+    categoryLabel: 'Rencontres scolaires',
+    title: 'Des regards curieux et chaleureux dans la cour',
+    caption:
+      'Les plus jeunes enfants en uniforme rose rassemblés auprès de l’équipe et des encadrants lors d’une visite matinale.',
+    mediaType: 'image',
+    mediaUrl: FIELD_MEDIA.pinkUniformsCourtyard,
+    aspectRatio: '4:3',
+    imagePosition: 'top',
+  },
+  {
+    id: 'gal-gateau-partage',
+    figureNumber: 'Photo 17',
+    category: 'distributions',
+    categoryLabel: 'Distributions & Joie',
+    title: 'Un gâteau et des rires partagés ensemble',
+    caption:
+      'Un instant simple et lumineux où les plus jeunes et les aînés célèbrent ensemble la chaleur d’une vraie présence.',
+    mediaType: 'image',
+    mediaUrl: FIELD_MEDIA.birthdayCakeCelebration,
+    aspectRatio: '9:16',
+    imagePosition: 'top',
+  },
+  {
+    id: 'gal-regard-tout-petit',
+    figureNumber: 'Photo 18',
+    category: 'equipe',
+    categoryLabel: 'Proximité & Écoute',
+    title: 'La lumière dans les yeux d’un tout-petit',
+    caption:
+      'Un regard sincère et désarmant qui rappelle à lui seul pourquoi chaque visite compte autant.',
+    mediaType: 'image',
+    mediaUrl: FIELD_MEDIA.toddlerHopefulPortrait,
+    aspectRatio: '9:16',
+    imagePosition: 'top',
+  },
 ];
 
 export const OFFICIAL_CONTACT: OfficialContactInfo = {
   organizationName: 'Green Hand Œuvre Caritative',
-  addressLabel: 'Adresse officielle du siège à compléter ultérieurement',
-  email: '',
-  phone: '',
-  hoursLabel: 'Horaires de permanence à préciser ultérieurement',
+  addressLabel: 'Douala, Cameroun',
+  email: 'contact@greenhandcoopca.com',
+  phone: '681 91 37 21',
+  hoursLabel: 'De 8h à 17h',
   socialNote:
     'Les liens vers les canaux de communication officiels de Green Hand Œuvre Caritative seront ajoutés dès leur validation.',
 };

@@ -3,7 +3,6 @@ export type PageId =
   | 'a-propos'
   | 'actions'
   | 'ecoles'
-  | 'realisations'
   | 'galerie'
   | 'contact';
 
@@ -25,6 +24,23 @@ export interface ValueItem {
   index: string;
   title: string;
   description: string;
+}
+
+export type ObjectiveIconKey =
+  | 'heartHandshake'
+  | 'ear'
+  | 'users'
+  | 'graduationCap'
+  | 'sun';
+
+export interface ObjectiveItem {
+  index: string;
+  focusLabel: string;
+  horizon: string;
+  title: string;
+  description: string;
+  promise: string;
+  iconKey: ObjectiveIconKey;
 }
 
 export interface CharityAction {
@@ -52,21 +68,6 @@ export interface SchoolEntry {
   reachedUnit?: 'enfants touchés' | 'élèves touchés';
   boysCount?: number;
   girlsCount?: number;
-}
-
-export interface RealizationEntry {
-  id: string;
-  index: string;
-  title: string;
-  dateLabel: string;
-  locationLabel: string;
-  description: string;
-  emotionQuote: string;
-  imageUrl: string;
-  imageAlt: string;
-  imageAspect: MediaAspect;
-  imagePosition?: 'top' | 'center';
-  videoUrl?: string;
 }
 
 export interface GalleryItem {

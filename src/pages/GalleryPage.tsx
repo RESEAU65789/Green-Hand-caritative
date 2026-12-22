@@ -12,7 +12,7 @@ interface GalleryPageProps {
 const GALLERY_FILTERS: { id: 'all' | GalleryCategory; label: string }[] = [
   { id: 'all', label: `Tout voir (${GALLERY_SLOTS.length})` },
   { id: 'distributions', label: 'Distributions & Joie' },
-  { id: 'ecoles', label: 'Écoles & Foyers' },
+  { id: 'ecoles', label: 'Écoles & Orphelinat' },
   { id: 'equipe', label: 'Solidarité & Équipe' },
   { id: 'video', label: 'Vidéos terrain' },
 ];

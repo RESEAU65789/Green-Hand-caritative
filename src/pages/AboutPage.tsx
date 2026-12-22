@@ -1,8 +1,23 @@
-import { ArrowRight } from 'lucide-react';
+import {
+  ArrowRight,
+  Ear,
+  GraduationCap,
+  HeartHandshake,
+  Sun,
+  Users,
+} from 'lucide-react';
 import { motion } from 'motion/react';
-import { PageId } from '../types/greenland';
+import { ObjectiveIconKey, PageId } from '../types/greenland';
 import { ABOUT_CONTENT, FIELD_MEDIA } from '../data/greenlandContent';
 import { MediaFrame } from '../components/MediaFrame';
+
+const OBJECTIVE_ICONS: Record<ObjectiveIconKey, typeof HeartHandshake> = {
+  heartHandshake: HeartHandshake,
+  ear: Ear,
+  users: Users,
+  graduationCap: GraduationCap,
+  sun: Sun,
+};
 
 interface AboutPageProps {
   onNavigate: (page: PageId) => void;
@@ -102,35 +117,104 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
       </section>
 
       <section className="mt-16 border-t border-[#E5DDD0] pt-14">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-          <div className="space-y-4 lg:col-span-5">
-            <p className="text-xs font-medium tracking-wider text-[#B45309] uppercase">
-              Cap d’action
-            </p>
-            <h2 className="font-serif text-3xl font-medium text-[#1A1816]">
-              Nos objectifs sur le terrain
-            </h2>
+        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
+          <div className="space-y-5 lg:sticky lg:top-24 lg:col-span-5">
+            <div className="space-y-3">
+              <p className="text-xs font-medium tracking-wider text-[#B45309] uppercase">
+                Notre boussole personnelle
+              </p>
+              <h2 className="font-serif text-3xl leading-tight font-medium text-[#1A1816] sm:text-4xl">
+                Nos objectifs sur le terrain
+              </h2>
+              <p className="max-w-prose text-sm leading-relaxed text-[#5C564E] sm:text-base">
+                {ABOUT_CONTENT.objectivesIntro}
+              </p>
+            </div>
             <MediaFrame
               src={FIELD_MEDIA.volunteerListeningChild}
               alt="Moment d’écoute attentive et de tendresse auprès d’une jeune enfant"
               aspectRatio="9:16"
               imagePosition="top"
+              caption="Chaque objectif commence ici : dans la douceur d’une présence sincère à hauteur d’enfant."
             />
           </div>
 
           <div className="lg:col-span-7">
-            <ol className="divide-y divide-[#E5DDD0] border-y border-[#E5DDD0]">
-              {ABOUT_CONTENT.objectives.map((objective, idx) => (
-                <li key={idx} className="flex items-baseline gap-5 py-5">
-                  <span className="text-sm font-medium text-[#0F4C29] tabular-nums">
-                    0{idx + 1}.
-                  </span>
-                  <p className="text-base leading-relaxed text-[#1A1816]">
-                    {objective}
-                  </p>
-                </li>
-              ))}
+            <ol className="space-y-5">
+              {ABOUT_CONTENT.objectives.map((objective, idx) => {
+                const Icon = OBJECTIVE_ICONS[objective.iconKey];
+                return (
+                  <motion.li
+                    key={objective.index}
+                    initial={{ opacity: 0, y: 16 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    whileHover={{ y: -3 }}
+                    viewport={{ once: true, margin: '-30px' }}
+                    transition={{
+                      duration: 0.35,
+                      delay: idx * 0.05,
+                      ease: [0.16, 1, 0.3, 1],
+                    }}
+                    className="group relative overflow-hidden rounded-xl border border-[#E5DDD0] bg-gradient-to-br from-white via-[#FDFBF7] to-[#F3F8F4] p-6 shadow-xs transition-all duration-300 hover:border-[#0F4C29]/40 hover:shadow-md sm:p-7"
+                  >
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[#0F4C29]/40 to-[#B45309]/40 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                    />
+
+                    <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:gap-5">
+                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#0F4C29] to-[#1A6B3C] text-[#FDFBF7] shadow-xs transition-transform duration-300 group-hover:scale-105">
+                        <Icon className="h-5 w-5" aria-hidden="true" />
+                      </div>
+
+                      <div className="min-w-0 flex-1 space-y-2.5">
+                        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs">
+                          <span className="font-semibold text-[#0F4C29] tabular-nums">
+                            {objective.index}.
+                          </span>
+                          <span className="font-medium tracking-wider text-[#B45309] uppercase">
+                            {objective.focusLabel}
+                          </span>
+                          <span aria-hidden="true" className="text-[#C7BEB0]">
+                            ·
+                          </span>
+                          <span className="text-[#5C564E]">
+                            {objective.horizon}
+                          </span>
+                        </div>
+
+                        <h3 className="font-serif text-xl leading-snug font-medium text-[#1A1816] sm:text-2xl">
+                          {objective.title}
+                        </h3>
+
+                        <p className="text-sm leading-relaxed text-[#4A453E] sm:text-[0.95rem]">
+                          {objective.description}
+                        </p>
+
+                        <p className="border-t border-[#E5DDD0]/80 pt-3 font-serif text-[0.95rem] italic text-[#0F4C29]">
+                          « {objective.promise} »
+                        </p>
+                      </div>
+                    </div>
+                  </motion.li>
+                );
+              })}
             </ol>
+
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+              className="mt-8 rounded-xl border border-[#D8E5DC] bg-gradient-to-r from-[#EFF6F2] via-[#FDFBF7] to-[#FBF5E9] p-6"
+            >
+              <p className="font-serif text-lg leading-relaxed italic text-[#0F4C29] sm:text-xl">
+                {ABOUT_CONTENT.objectivesSignature}
+              </p>
+              <p className="mt-2 text-xs font-medium tracking-wider text-[#B45309] uppercase">
+                Green Hand Œuvre Caritative
+              </p>
+            </motion.div>
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <motion.button
@@ -140,7 +224,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                 onClick={() => onNavigate('ecoles')}
                 className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-gradient-to-r from-[#0F4C29] to-[#1A6B3C] px-5 py-2.5 text-sm font-medium text-[#FDFBF7] shadow-xs transition-all hover:from-[#145C32] hover:to-[#22854B] hover:shadow-md"
               >
-                <span>Découvrir nos écoles</span>
+                <span>Découvrir nos écoles et l’orphelinat</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </motion.button>
               <motion.button

@@ -6,7 +6,6 @@ import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
 import { ActionsPage } from './pages/ActionsPage';
 import { SchoolsPage } from './pages/SchoolsPage';
-import { RealizationsPage } from './pages/RealizationsPage';
 import { GalleryPage } from './pages/GalleryPage';
 import { ContactPage } from './pages/ContactPage';
 
@@ -14,8 +13,7 @@ const PAGE_TITLES: Record<PageId, string> = {
   accueil: 'Green Hand Œuvre Caritative – Solidarité et éducation',
   'a-propos': 'À propos de Green Hand Œuvre Caritative – Mission, vision et valeurs',
   actions: 'Nos actions caritatives – Green Hand Œuvre Caritative',
-  ecoles: 'Nos écoles – Green Hand Œuvre Caritative',
-  realisations: 'Nos réalisations – Green Hand Œuvre Caritative',
+  ecoles: 'Écoles et orphelinat – Green Hand Œuvre Caritative',
   galerie: 'Galerie photographique – Green Hand Œuvre Caritative',
   contact: 'Contact – Green Hand Œuvre Caritative',
 };
@@ -65,7 +63,6 @@ export default function App() {
           {currentPage === 'a-propos' && <AboutPage onNavigate={handleNavigate} />}
           {currentPage === 'actions' && <ActionsPage onNavigate={handleNavigate} />}
           {currentPage === 'ecoles' && <SchoolsPage onNavigate={handleNavigate} />}
-          {currentPage === 'realisations' && <RealizationsPage onNavigate={handleNavigate} />}
           {currentPage === 'galerie' && <GalleryPage onNavigate={handleNavigate} />}
           {currentPage === 'contact' && <ContactPage onNavigate={handleNavigate} />}
         </motion.div>

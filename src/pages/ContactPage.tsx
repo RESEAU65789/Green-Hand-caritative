@@ -126,7 +126,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                     {OFFICIAL_CONTACT.email ? (
                       <a
                         href={`mailto:${OFFICIAL_CONTACT.email}`}
-                        className="text-[#0F4C29] underline underline-offset-4"
+                        className="break-all font-medium text-[#0F4C29] underline underline-offset-4 transition-colors hover:text-[#166534]"
                       >
                         {OFFICIAL_CONTACT.email}
                       </a>
@@ -144,8 +144,8 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                   <dd className="mt-0.5 text-[#5C564E]">
                     {OFFICIAL_CONTACT.phone ? (
                       <a
-                        href={`tel:${OFFICIAL_CONTACT.phone}`}
-                        className="text-[#0F4C29] underline underline-offset-4"
+                        href={`tel:${OFFICIAL_CONTACT.phone.replace(/\s+/g, '')}`}
+                        className="font-medium text-[#0F4C29] tabular-nums underline underline-offset-4 transition-colors hover:text-[#166534]"
                       >
                         {OFFICIAL_CONTACT.phone}
                       </a>
@@ -178,7 +178,8 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
               Préparer un message
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-[#57534E]">
-              Rédigez votre demande ci-dessous. Une fois le formulaire validé, vous pourrez copier votre message structuré ou l’adresser directement dès que le courriel officiel sera renseigné.
+              Rédigez votre demande ci-dessous. Une fois le formulaire validé, vous pourrez copier votre message structuré ou l’ouvrir directement dans votre messagerie à destination de{' '}
+              <span className="font-medium text-[#0F4C29]">{OFFICIAL_CONTACT.email}</span>.
             </p>
 
             <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-5">

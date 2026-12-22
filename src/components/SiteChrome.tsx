@@ -1,8 +1,8 @@
 import { ReactNode, useState } from 'react';
 import { AnimatePresence, motion, useScroll, useSpring } from 'motion/react';
-import { Menu, X } from 'lucide-react';
+import { Mail, MapPin, Menu, Phone, X } from 'lucide-react';
 import { PageId } from '../types/greenland';
-import { SITE_IDENTITY } from '../data/greenlandContent';
+import { OFFICIAL_CONTACT, SITE_IDENTITY } from '../data/greenlandContent';
 
 interface SiteChromeProps {
   currentPage: PageId;
@@ -13,8 +13,7 @@ interface SiteChromeProps {
 const HEADER_LINKS: { id: PageId; label: string }[] = [
   { id: 'a-propos', label: 'À propos' },
   { id: 'actions', label: 'Actions' },
-  { id: 'ecoles', label: 'Écoles' },
-  { id: 'realisations', label: 'Réalisations' },
+  { id: 'ecoles', label: 'Écoles & orphelinat' },
   { id: 'galerie', label: 'Galerie' },
 ];
 
@@ -22,8 +21,7 @@ const FULL_NAV_LINKS: { id: PageId; label: string }[] = [
   { id: 'accueil', label: 'Accueil' },
   { id: 'a-propos', label: 'À propos de Green Hand Œuvre Caritative' },
   { id: 'actions', label: 'Nos actions caritatives' },
-  { id: 'ecoles', label: 'Nos écoles' },
-  { id: 'realisations', label: 'Nos réalisations' },
+  { id: 'ecoles', label: 'Écoles et orphelinat' },
   { id: 'galerie', label: 'Galerie' },
   { id: 'contact', label: 'Contact' },
 ];
@@ -63,7 +61,7 @@ export function SiteChrome({ currentPage, onNavigate, children }: SiteChromeProp
           {/* Zone 2: 5 concise single-line nav links with gliding layoutId underline */}
           <nav
             aria-label="Navigation principale"
-            className="hidden lg:flex items-center gap-6"
+            className="hidden lg:flex items-center gap-5 xl:gap-6"
           >
             {HEADER_LINKS.map((link) => {
               const isActive = currentPage === link.id;
@@ -76,7 +74,7 @@ export function SiteChrome({ currentPage, onNavigate, children }: SiteChromeProp
                     handleSelectPage(link.id);
                   }}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`relative py-1.5 text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-200 ${
+                  className={`relative py-1.5 text-[13px] font-medium whitespace-nowrap shrink-0 transition-colors duration-200 xl:text-sm ${
                     isActive
                       ? 'text-[#0F4C29]'
                       : 'text-[#5C564E] hover:text-[#0F4C29]'
@@ -220,13 +218,41 @@ export function SiteChrome({ currentPage, onNavigate, children }: SiteChromeProp
               <p className="text-sm leading-relaxed text-[#5C564E]">
                 Échangez avec notre équipe pour soutenir une école ou en savoir plus sur nos visites.
               </p>
-              <button
-                type="button"
-                onClick={() => handleSelectPage('contact')}
-                className="inline-flex items-center text-sm font-medium text-[#0F4C29] underline underline-offset-4 transition-colors hover:text-[#166534]"
-              >
-                Accéder à la page Contact
-              </button>
+              <div className="flex flex-col gap-2">
+                {OFFICIAL_CONTACT.addressLabel && (
+                  <p className="inline-flex items-center gap-2 text-sm text-[#5C564E]">
+                    <MapPin className="h-4 w-4 shrink-0 text-[#0F4C29]" aria-hidden="true" />
+                    <span>{OFFICIAL_CONTACT.addressLabel}</span>
+                  </p>
+                )}
+                {OFFICIAL_CONTACT.phone && (
+                  <a
+                    href={`tel:${OFFICIAL_CONTACT.phone.replace(/\s+/g, '')}`}
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-[#0F4C29] tabular-nums transition-colors hover:text-[#166534]"
+                  >
+                    <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span>{OFFICIAL_CONTACT.phone}</span>
+                  </a>
+                )}
+                {OFFICIAL_CONTACT.email && (
+                  <a
+                    href={`mailto:${OFFICIAL_CONTACT.email}`}
+                    className="inline-flex items-center gap-2 break-all text-sm font-medium text-[#0F4C29] transition-colors hover:text-[#166534]"
+                  >
+                    <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span>{OFFICIAL_CONTACT.email}</span>
+                  </a>
+                )}
+              </div>
+              <div>
+                <button
+                  type="button"
+                  onClick={() => handleSelectPage('contact')}
+                  className="inline-flex items-center text-sm font-medium text-[#0F4C29] underline underline-offset-4 transition-colors hover:text-[#166534]"
+                >
+                  Accéder à la page Contact
+                </button>
+              </div>
             </div>
           </div>
 
