@@ -3,7 +3,7 @@ import { AnimatePresence, motion, useScroll, useSpring } from 'motion/react';
 import { Mail, MapPin, Menu, Phone, X } from 'lucide-react';
 import { PageId } from '../types/greenland';
 import { OFFICIAL_CONTACT, SITE_IDENTITY } from '../data/greenlandContent';
-import { SiteBackgroundMotifs } from './SiteBackgroundMotifs';
+import { SiteBackgroundMotifs, DarkSectionMotifs } from './SiteBackgroundMotifs';
 
 interface SiteChromeProps {
   currentPage: PageId;
@@ -181,6 +181,7 @@ export function SiteChrome({ currentPage, onNavigate, children }: SiteChromeProp
 
       <footer className="relative z-10 overflow-hidden bg-gradient-to-br from-[#051D10] via-[#0B3A20] to-[#135E34] text-[#FCFBF7]">
         <div aria-hidden="true" className="gh-accent-line h-[3px] w-full" />
+        <DarkSectionMotifs />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-24 right-0 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(246,213,122,0.14),transparent_68%)]"

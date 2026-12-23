@@ -11,6 +11,7 @@ import {
 } from '../data/greenlandContent';
 import { MediaFrame } from '../components/MediaFrame';
 import { SchoolsCollageFrame } from '../components/SchoolsCollageFrame';
+import { DarkSectionMotifs } from '../components/SiteBackgroundMotifs';
 
 interface HomePageProps {
   onNavigate: (page: PageId) => void;
@@ -205,7 +206,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
       {/* Section 2: Intimate Human Story Right Below the Hero */}
       <section
         id="recit-humain"
-        className="relative overflow-hidden border-b border-[#D5E1D8] bg-gradient-to-br from-[#FBF9F2]/65 via-transparent to-[#E6F2EA]/65 py-16 lg:py-24"
+        className="relative overflow-hidden border-b border-[#D5E1D8] bg-gradient-to-br from-[#FBF9F2]/35 via-transparent to-[#E6F2EA]/35 py-16 lg:py-24"
       >
         <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-6 lg:grid-cols-12">
           <motion.div
@@ -217,11 +218,11 @@ export function HomePage({ onNavigate }: HomePageProps) {
           >
             <MediaFrame
               src={FIELD_MEDIA.orphanageChildrenGroup}
-              alt="Enfants serrés les uns contre les autres, un grand frère tenant tendrement un tout-petit dans ses bras"
+              alt="Enfants réunis lors d’une visite solidaire de Fondation Green Hand coop CA"
               aspectRatio="9:16"
               imagePosition="top"
               onClick={() => openLightboxById('gal-accueil-enfants')}
-              caption="Un grand frère qui rassure le plus petit, des regards confiants et une présence qui compte vraiment."
+              caption="Présence attentive et proximité auprès des enfants lors de nos visites de terrain."
             />
           </motion.div>
 
@@ -239,10 +240,10 @@ export function HomePage({ onNavigate }: HomePageProps) {
               Bien plus qu’un geste : une présence qui dit à chaque enfant qu’il compte
             </h2>
             <p className="max-w-prose text-base leading-relaxed text-[#4A453E] first-letter:float-left first-letter:mr-3 first-letter:mt-1 first-letter:font-serif first-letter:text-5xl first-letter:font-semibold first-letter:text-[#0F4C29] sm:text-lg">
-              Il suffit parfois d’un silence attentif, d’un genou posé à hauteur d’enfant ou d’un chant entonné dans une cour d’école pour voir un regard s’illuminer. Quand un grand frère serre tendrement le plus petit contre lui, quand une classe entière répond par un merci à l’unisson, le cœur se serre d’émotion et de gratitude.
+              À travers chaque visite dans les écoles et à l’orphelinat Le Bon Berger, Fondation Green Hand coop CA s’engage aux côtés des directions, des équipes éducatives et des communautés locales. Nos actions visent à apporter un soutien concret aux élèves, à valoriser leur parcours scolaire et à renforcer les liens de solidarité.
             </p>
             <p className="max-w-prose text-base leading-relaxed text-[#5C564E]">
-              C’est cette chaleur humaine — faite de regards échangés, de rires sincères et de respect — qui reste longtemps après notre départ.
+              Une démarche structurée, fondée sur l’écoute, le respect des établissements accueillants et la régularité de notre présence sur le terrain.
             </p>
 
             <div className="border-y border-[#D6CEBE] py-5">
@@ -284,6 +285,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
         id="video-terrain"
         className="relative overflow-hidden bg-gradient-to-br from-[#051D10] via-[#0B3E22] to-[#176D3B] py-16 text-[#FCFBF7] lg:py-24"
       >
+        <DarkSectionMotifs />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-24 right-0 h-80 w-80 rounded-full bg-[radial-gradient(circle,rgba(246,213,122,0.16),transparent_65%)]"
@@ -296,13 +298,13 @@ export function HomePage({ onNavigate }: HomePageProps) {
           <div className="max-w-3xl space-y-4">
             <div className="inline-flex items-center gap-2 text-xs font-medium tracking-wider text-[#FDE68A] uppercase">
               <Heart className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Des instants qui serrent le cœur</span>
+              <span>Témoignages de terrain</span>
             </div>
             <h2 className="font-serif text-3xl leading-tight font-medium text-[#FDFBF7] sm:text-4xl lg:text-5xl">
-              Quand leurs voix résonnent encore après notre départ
+              Nos visites en images et en voix
             </h2>
             <p className="text-base leading-relaxed text-[#FDFBF7]/85 sm:text-lg">
-              Ces trois vidéos captent sans artifice la chaleur des cours d’école au petit matin, la joie des tout-petits et l’émerveillement partagé en salle de classe.
+              Ces trois vidéos documentent nos rencontres sur le terrain, l’accueil réservé par les établissements scolaires et les remises solidaires effectuées auprès des élèves.
             </p>
           </div>
 
@@ -394,7 +396,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   La remise en maternelle, enfant par enfant
                 </h3>
                 <p className="text-sm leading-relaxed text-[#FDFBF7]/85">
-                  De table en table, chaque tout-petit — y compris un enfant en fauteuil roulant — reçoit son présent avec attention, avant de répondre en chœur par un grand « Merci ! ».
+                  De table en table, l’équipe remet individuellement un présent à chaque élève présent dans la classe, dans un esprit d’inclusion et de respect, sous les remerciements des enfants.
                 </p>
               </div>
             </div>
@@ -402,15 +404,15 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      {/* Section 4: Sequential Heartfelt Photo Moments */}
+      {/* Section 4: Sequential Photo Moments */}
       <section className="mx-auto max-w-6xl px-6 py-16 lg:py-20">
         <div className="flex flex-col justify-between gap-4 border-b border-[#E5DDD0] pb-6 md:flex-row md:items-end">
           <div className="space-y-2">
             <p className="text-xs font-medium tracking-wider text-[#0F4C29] uppercase">
-              Instants vécus sur le terrain
+              Actions de terrain
             </p>
             <h2 className="font-serif text-3xl font-medium text-[#1A1816] sm:text-4xl">
-              Visages, tendresse et sourires en images
+              Moments clés de nos visites en images
             </h2>
           </div>
           <button
@@ -434,7 +436,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 whileHover={{ y: -3 }}
                 viewport={{ once: true, margin: '-40px' }}
                 transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                className="overflow-hidden rounded-xl border border-[#E5DDD0] bg-gradient-to-br from-white via-[#FDFBF7] to-[#F5F9F6] p-5 shadow-xs transition-all duration-300 hover:border-[#0F4C29]/35 hover:shadow-md sm:p-7"
+                className="overflow-hidden rounded-xl border border-[#E5DDD0] bg-gradient-to-br from-white/80 via-[#FDFBF7]/75 to-[#F5F9F6]/75 p-5 shadow-xs backdrop-blur-[2px] transition-all duration-300 hover:border-[#0F4C29]/35 hover:shadow-md sm:p-7"
               >
                 {isPortrait ? (
                   <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
@@ -523,7 +525,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
           <SchoolsCollageFrame compact />
         </div>
 
-        <div className="mt-8 divide-y divide-[#E5DDD0] overflow-hidden rounded-xl border border-[#E5DDD0] bg-gradient-to-b from-white to-[#FCFBF8] shadow-xs">
+        <div className="mt-8 divide-y divide-[#E5DDD0] overflow-hidden rounded-xl border border-[#E5DDD0] bg-gradient-to-b from-white/80 to-[#FCFBF8]/76 shadow-xs backdrop-blur-[2px]">
           {identifiedReachSchools.map((school) => (
             <div
               key={school.id}
@@ -566,7 +568,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
               </div>
             </div>
           ))}
-          <div className="flex flex-col justify-between gap-2 bg-gradient-to-r from-[#EFF6F2] via-[#FDFBF7] to-[#FBF5E9] px-6 py-5 sm:flex-row sm:items-center sm:px-8">
+          <div className="flex flex-col justify-between gap-2 bg-gradient-to-r from-[#EFF6F2]/80 via-[#FDFBF7]/76 to-[#FBF5E9]/80 px-6 py-5 sm:flex-row sm:items-center sm:px-8">
             <p className="text-sm font-medium text-[#1A1816]">
               Total (14 écoles et l’orphelinat Le Bon Berger)
             </p>
@@ -591,7 +593,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
       </section>
 
       {/* Section 6: Closing Invitation */}
-      <section className="relative overflow-hidden border-t border-[#CFE0D4] bg-gradient-to-br from-[#E9F3EC] via-[#FCFBF7] to-[#FAF1DC] py-16 lg:py-20">
+      <section className="relative overflow-hidden border-t border-[#CFE0D4] bg-gradient-to-br from-[#E9F3EC]/55 via-[#FCFBF7]/45 to-[#FAF1DC]/55 py-16 lg:py-20">
         <div className="mx-auto max-w-4xl px-6 text-center">
           <p className="text-xs font-semibold tracking-wider text-[#B45309] uppercase">
             Poursuivre l’élan du cœur

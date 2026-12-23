@@ -125,7 +125,7 @@ export function ActionsPage({ onNavigate }: ActionsPageProps) {
         ))}
       </div>
 
-      <section className="mt-14 rounded-xl border border-[#E5DDD0] bg-gradient-to-r from-[#F6F0E6] via-[#FBF8F1] to-[#ECF4EF] p-7 sm:flex sm:items-center sm:justify-between sm:gap-8">
+      <section className="mt-14 rounded-xl border border-[#E5DDD0] bg-gradient-to-r from-[#F6F0E6]/75 via-[#FBF8F1]/72 to-[#ECF4EF]/75 p-7 backdrop-blur-[2px] sm:flex sm:items-center sm:justify-between sm:gap-8">
         <div className="space-y-1.5">
           <h2 className="font-serif text-2xl font-medium text-[#1A1816]">
             Partager un élan de solidarité avec nous

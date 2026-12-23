@@ -70,9 +70,15 @@
     box-shadow: 0 10px 24px -10px rgba(11, 58, 32, 0.52);
   }
 
-  /* Green Hand soft surface gradient for cards */
+  /* Green Hand soft translucent surface gradient for cards */
   .gh-surface {
-    background: linear-gradient(145deg, #ffffff 0%, #fcfdf9 55%, #eef6f0 100%);
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.82) 0%,
+      rgba(252, 253, 249, 0.78) 55%,
+      rgba(238, 246, 240, 0.76) 100%
+    );
+    backdrop-filter: blur(2px);
   }
 
   /* Warm golden-emerald text gradient for brand & display highlights */

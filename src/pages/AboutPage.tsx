@@ -101,7 +101,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
               whileHover={{ y: -3 }}
               viewport={{ once: true }}
               transition={{ duration: 0.3, delay: idx * 0.05, ease: [0.16, 1, 0.3, 1] }}
-              className="rounded-xl border border-[#E5DDD0] bg-gradient-to-br from-white via-[#FDFBF7] to-[#F4F8F5] p-7 shadow-xs transition-all duration-300 hover:border-[#0F4C29]/35 hover:shadow-md"
+              className="rounded-xl border border-[#E5DDD0] bg-gradient-to-br from-white/80 via-[#FDFBF7]/75 to-[#F4F8F5]/75 p-7 shadow-xs backdrop-blur-[2px] transition-all duration-300 hover:border-[#0F4C29]/35 hover:shadow-md"
             >
               <p className="text-xs font-medium text-[#B45309] tabular-nums">
                 {val.index}.
@@ -133,10 +133,10 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
             </div>
             <MediaFrame
               src={FIELD_MEDIA.toddlerHopefulPortrait}
-              alt="Portrait plein de tendresse d’un tout-petit levant les yeux vers l’objectif"
+              alt="Jeune enfant accueilli lors d’une visite solidaire de Fondation Green Hand coop CA"
               aspectRatio="9:16"
               imagePosition="top"
-              caption="Chaque objectif commence ici : dans le regard sincère et plein d’espérance d’un enfant."
+              caption="Chaque initiative vise à accompagner durablement les enfants et les établissements visités."
             />
           </div>
 
@@ -156,7 +156,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                       delay: idx * 0.05,
                       ease: [0.16, 1, 0.3, 1],
                     }}
-                    className="group relative overflow-hidden rounded-xl border border-[#E5DDD0] bg-gradient-to-br from-white via-[#FDFBF7] to-[#F3F8F4] p-6 shadow-xs transition-all duration-300 hover:border-[#0F4C29]/40 hover:shadow-md sm:p-7"
+                    className="group relative overflow-hidden rounded-xl border border-[#E5DDD0] bg-gradient-to-br from-white/80 via-[#FDFBF7]/75 to-[#F3F8F4]/75 p-6 shadow-xs backdrop-blur-[2px] transition-all duration-300 hover:border-[#0F4C29]/40 hover:shadow-md sm:p-7"
                   >
                     <div
                       aria-hidden="true"
@@ -207,7 +207,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-8 rounded-xl border border-[#D8E5DC] bg-gradient-to-r from-[#EFF6F2] via-[#FDFBF7] to-[#FBF5E9] p-6"
+              className="mt-8 rounded-xl border border-[#D8E5DC] bg-gradient-to-r from-[#EFF6F2]/78 via-[#FDFBF7]/74 to-[#FBF5E9]/78 p-6 backdrop-blur-[2px]"
             >
               <p className="font-serif text-lg leading-relaxed italic text-[#0F4C29] sm:text-xl">
                 {ABOUT_CONTENT.objectivesSignature}

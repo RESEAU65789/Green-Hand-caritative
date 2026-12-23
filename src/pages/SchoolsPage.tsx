@@ -47,7 +47,7 @@ export function SchoolsPage({ onNavigate }: SchoolsPageProps) {
       </section>
 
       {/* Clean unified text-only summary */}
-      <div className="mt-10 flex flex-col justify-between gap-3 rounded-xl border border-[#CFE0D4] bg-gradient-to-r from-[#EBF5EE] via-[#FCFDF9] to-[#FBF3DF] px-6 py-5 sm:flex-row sm:items-center">
+      <div className="mt-10 flex flex-col justify-between gap-3 rounded-xl border border-[#CFE0D4] bg-gradient-to-r from-[#EBF5EE]/78 via-[#FCFDF9]/74 to-[#FBF3DF]/78 px-6 py-5 backdrop-blur-[2px] sm:flex-row sm:items-center">
         <div>
           <p className="text-xs font-semibold tracking-wider text-[#B45309] uppercase">
             Bilan global
@@ -67,7 +67,7 @@ export function SchoolsPage({ onNavigate }: SchoolsPageProps) {
       </div>
 
       {/* Text-only institutional ledger */}
-      <div className="mt-8 divide-y divide-[#D5E1D8] overflow-hidden rounded-xl border border-[#D5E1D8] bg-gradient-to-b from-white to-[#F9FBF9] shadow-xs">
+      <div className="mt-8 divide-y divide-[#D5E1D8] overflow-hidden rounded-xl border border-[#D5E1D8] bg-gradient-to-b from-white/80 to-[#F9FBF9]/76 shadow-xs backdrop-blur-[2px]">
         {SCHOOLS_DIRECTORY.map((school, idx) => (
           <motion.article
             key={school.id}
@@ -118,7 +118,7 @@ export function SchoolsPage({ onNavigate }: SchoolsPageProps) {
       </div>
 
       {/* Link to Gallery for all field photos & videos */}
-      <section className="mt-12 flex flex-col justify-between gap-6 rounded-xl border border-[#E5DDD0] bg-gradient-to-r from-[#F6F0E6] via-[#FBF8F1] to-[#ECF4EF] p-7 sm:flex-row sm:items-center">
+      <section className="mt-12 flex flex-col justify-between gap-6 rounded-xl border border-[#E5DDD0] bg-gradient-to-r from-[#F6F0E6]/75 via-[#FBF8F1]/72 to-[#ECF4EF]/75 p-7 backdrop-blur-[2px] sm:flex-row sm:items-center">
         <div className="space-y-1">
           <h2 className="font-serif text-2xl font-medium text-[#1A1816]">
             Découvrir les moments vécus en images

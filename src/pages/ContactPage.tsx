@@ -100,7 +100,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
       <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-12">
         {/* Left: Official Contact Directory */}
         <section className="space-y-6 lg:col-span-5">
-          <div className="space-y-6 rounded-xl border border-[#E5DDD0] bg-gradient-to-br from-white via-[#FDFBF7] to-[#F5F9F6] p-7 shadow-xs">
+          <div className="space-y-6 rounded-xl border border-[#E5DDD0] bg-gradient-to-br from-white/82 via-[#FDFBF7]/76 to-[#F5F9F6]/76 p-7 shadow-xs backdrop-blur-[2px]">
             <div>
               <p className="text-xs font-medium tracking-wider text-[#5C564E] uppercase">
                 Coordonnées officielles
@@ -184,7 +184,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
 
         {/* Right: Structured Message Form */}
         <section className="lg:col-span-7">
-          <div className="rounded-xl border border-[#E5DDD0] bg-gradient-to-br from-white to-[#FCFBF8] p-7 shadow-xs sm:p-8">
+          <div className="rounded-xl border border-[#E5DDD0] bg-gradient-to-br from-white/82 to-[#FCFBF8]/76 p-7 shadow-xs backdrop-blur-[2px] sm:p-8">
             <h2 className="font-serif text-3xl font-medium text-[#1A1816]">
               Préparer un message
             </h2>
