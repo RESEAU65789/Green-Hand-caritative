@@ -63,7 +63,7 @@ export function GalleryPage({ onNavigate }: GalleryPageProps) {
           Galerie photo &amp; vidéo
         </h1>
         <p className="text-base leading-relaxed text-[#4B5A4F] sm:text-lg">
-          Parcourez l’ensemble des photographies et des vidéos des visites de Green Hand Œuvre Caritative. Cliquez sur n’importe quel souvenir pour l’ouvrir en grand format.
+          Parcourez l’ensemble des photographies et des vidéos des visites de Fondation Green Hand coop CA. Cliquez sur n’importe quel souvenir pour l’ouvrir en grand format.
         </p>
         <div aria-hidden="true" className="gh-accent-line mt-6 h-[2px] w-28 rounded-full" />
       </header>

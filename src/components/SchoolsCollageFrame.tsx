@@ -58,7 +58,7 @@ export function SchoolsCollageFrame({ compact = false }: SchoolsCollageFrameProp
               Aperçu collectif de nos visites
             </p>
             <h3 className="mt-1 font-serif text-xl font-medium text-[#141C16] sm:text-2xl">
-              En images : 12 écoles et l’orphelinat Le Bon Berger
+              En images : 14 écoles et l’orphelinat Le Bon Berger
             </h3>
           </div>
           <p className="text-xs text-[#4B5A4F]">

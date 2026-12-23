@@ -10,12 +10,12 @@ import { GalleryPage } from './pages/GalleryPage';
 import { ContactPage } from './pages/ContactPage';
 
 const PAGE_TITLES: Record<PageId, string> = {
-  accueil: 'Green Hand Œuvre Caritative – Solidarité et éducation',
-  'a-propos': 'À propos de Green Hand Œuvre Caritative – Mission, vision et valeurs',
-  actions: 'Nos actions caritatives – Green Hand Œuvre Caritative',
-  ecoles: 'Écoles et orphelinat – Green Hand Œuvre Caritative',
-  galerie: 'Galerie photographique – Green Hand Œuvre Caritative',
-  contact: 'Contact – Green Hand Œuvre Caritative',
+  accueil: 'Fondation Green Hand coop CA – Solidarité et éducation',
+  'a-propos': 'À propos de Fondation Green Hand coop CA – Mission, vision et valeurs',
+  actions: 'Nos actions caritatives – Fondation Green Hand coop CA',
+  ecoles: 'Écoles et orphelinat – Fondation Green Hand coop CA',
+  galerie: 'Galerie photographique – Fondation Green Hand coop CA',
+  contact: 'Contact – Fondation Green Hand coop CA',
 };
 
 function parseHashToPage(hash: string): PageId {

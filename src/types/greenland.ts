@@ -89,6 +89,7 @@ export interface OfficialContactInfo {
   addressLabel: string;
   email: string;
   phone: string;
+  secondaryPhone?: string;
   hoursLabel: string;
   socialNote: string;
 }

@@ -32,15 +32,16 @@ const HERO_VIDEOS = [
   {
     id: 'hero-vid-3',
     src: FIELD_MEDIA.preschoolMerciVideo,
-    poster: FIELD_MEDIA.pinkUniformsCourtyard,
-    label: 'Tout-petits remerciant Green Hand en chœur',
+    poster: FIELD_MEDIA.preschoolPinkBagsClassroom,
+    label: 'Remise attentionnée auprès des tout-petits en classe',
   },
 ] as const;
 
 export function HomePage({ onNavigate }: HomePageProps) {
   const photoGalleryItems = GALLERY_SLOTS.filter((item) => item.mediaType === 'image');
   const featuredIds = [
-    'gal-accueil-enfants',
+    'gal-maternelle-sachets-roses',
+    'gal-equipe-eleves-jaunes',
     'gal-equipe-inclusion',
     'gal-arbres-joie',
     'gal-cour-groupe',
@@ -136,7 +137,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
             className="max-w-2xl space-y-6"
           >
             <p className="text-xs font-medium tracking-wider text-[#FDE68A] uppercase drop-shadow-xs">
-              Green Hand Œuvre Caritative · Solidarité &amp; Éducation
+              Fondation Green Hand coop CA · Solidarité &amp; Éducation
             </p>
 
             <h1 className="font-serif text-4xl leading-[1.08] font-semibold tracking-tight text-[#FDFBF7] drop-shadow-sm sm:text-5xl lg:text-[3.75rem]">
@@ -204,7 +205,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
       {/* Section 2: Intimate Human Story Right Below the Hero */}
       <section
         id="recit-humain"
-        className="relative overflow-hidden border-b border-[#D5E1D8] bg-gradient-to-br from-[#FBF9F2] via-[#FCFDF9] to-[#E6F2EA] py-16 lg:py-24"
+        className="relative overflow-hidden border-b border-[#D5E1D8] bg-gradient-to-br from-[#FBF9F2]/65 via-transparent to-[#E6F2EA]/65 py-16 lg:py-24"
       >
         <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-6 lg:grid-cols-12">
           <motion.div
@@ -215,12 +216,12 @@ export function HomePage({ onNavigate }: HomePageProps) {
             className="lg:col-span-5"
           >
             <MediaFrame
-              src={FIELD_MEDIA.volunteerListeningChild}
-              alt="Moment de tendresse et d’écoute attentive entre une bénévole et une jeune enfant"
+              src={FIELD_MEDIA.orphanageChildrenGroup}
+              alt="Enfants serrés les uns contre les autres, un grand frère tenant tendrement un tout-petit dans ses bras"
               aspectRatio="9:16"
               imagePosition="top"
-              onClick={() => openLightboxById('gal-ecoute-douceur')}
-              caption="Prendre le temps de s’asseoir, d’écouter et de rassurer tout en douceur."
+              onClick={() => openLightboxById('gal-accueil-enfants')}
+              caption="Un grand frère qui rassure le plus petit, des regards confiants et une présence qui compte vraiment."
             />
           </motion.div>
 
@@ -371,14 +372,14 @@ export function HomePage({ onNavigate }: HomePageProps) {
               </div>
             </div>
 
-            {/* Video 3: Preschool Merci Green Hand */}
+            {/* Video 3: Preschool Classroom Distribution */}
             <div className="flex flex-col gap-5 rounded-xl border border-white/15 bg-gradient-to-b from-white/10 to-white/[0.03] p-6 md:col-span-2 lg:col-span-1">
               <div className="mx-auto w-full max-w-[230px] shrink-0 overflow-hidden rounded-lg border border-white/20 bg-black shadow-xl">
                 <video
                   controls
                   playsInline
                   preload="metadata"
-                  poster={FIELD_MEDIA.pinkUniformsCourtyard}
+                  poster={FIELD_MEDIA.preschoolPinkBagsClassroom}
                   className="aspect-[9/16] w-full object-cover"
                 >
                   <source src={FIELD_MEDIA.preschoolMerciVideo} type="video/mp4" />
@@ -387,13 +388,13 @@ export function HomePage({ onNavigate }: HomePageProps) {
               </div>
               <div className="space-y-2.5">
                 <p className="text-xs font-medium text-[#FDE68A] uppercase">
-                  Vidéo 03 · Tout-petits
+                  Vidéo 03 · Maternelle
                 </p>
                 <h3 className="font-serif text-xl font-medium text-[#FDFBF7]">
-                  « Merci Green Hand ! » en chœur
+                  La remise en maternelle, enfant par enfant
                 </h3>
                 <p className="text-sm leading-relaxed text-[#FDFBF7]/85">
-                  Des dizaines de tout-petits réunis avec leurs encadrantes et la direction lancent un merci plein d’énergie, de tendresse et de sourires.
+                  De table en table, chaque tout-petit — y compris un enfant en fauteuil roulant — reçoit son présent avec attention, avant de répondre en chœur par un grand « Merci ! ».
                 </p>
               </div>
             </div>
@@ -510,11 +511,11 @@ export function HomePage({ onNavigate }: HomePageProps) {
               Chaque vie rencontrée compte
             </p>
             <h2 className="font-serif text-3xl font-medium text-[#1A1816] sm:text-4xl">
-              12 écoles et l’orphelinat Le Bon Berger
+              14 écoles et l’orphelinat Le Bon Berger
             </h2>
           </div>
           <p className="max-w-md text-sm leading-relaxed text-[#5C564E]">
-            Voici l’aperçu global en images de nos visites, suivi de la liste écrite des 12 écoles et de l’orphelinat Le Bon Berger accompagnés de leurs effectifs.
+            Voici l’aperçu global en images de nos visites, suivi de la liste écrite des 14 écoles et de l’orphelinat Le Bon Berger accompagnés de leurs effectifs.
           </p>
         </div>
 
@@ -567,7 +568,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
           ))}
           <div className="flex flex-col justify-between gap-2 bg-gradient-to-r from-[#EFF6F2] via-[#FDFBF7] to-[#FBF5E9] px-6 py-5 sm:flex-row sm:items-center sm:px-8">
             <p className="text-sm font-medium text-[#1A1816]">
-              Total (12 écoles et l’orphelinat Le Bon Berger)
+              Total (14 écoles et l’orphelinat Le Bon Berger)
             </p>
             <p className="font-serif text-2xl font-semibold text-[#0F4C29] tabular-nums">
               {totalIdentifiedReach.toLocaleString('fr-FR')} enfants et élèves
@@ -618,7 +619,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
               onClick={() => onNavigate('a-propos')}
               className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-[#C9D9CE] bg-white px-6 py-2.5 text-sm font-medium text-[#141C16] transition-colors hover:border-[#1B7A43] hover:text-[#0F4C29]"
             >
-              À propos de Green Hand Œuvre Caritative
+              À propos de Fondation Green Hand coop CA
             </motion.button>
           </div>
         </div>

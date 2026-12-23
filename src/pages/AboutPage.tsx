@@ -35,7 +35,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
           Accueil
         </button>
         <span aria-hidden="true">/</span>
-        <span className="text-[#1A1816]">À propos de Green Hand Œuvre Caritative</span>
+        <span className="text-[#1A1816]">À propos de Fondation Green Hand coop CA</span>
       </nav>
 
       <header className="max-w-3xl space-y-4 pb-8">
@@ -43,7 +43,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
           Identité &amp; Vocation sociale
         </p>
         <h1 className="gh-text-gradient font-serif text-4xl font-medium tracking-tight sm:text-5xl">
-          À propos de Green Hand Œuvre Caritative
+          À propos de Fondation Green Hand coop CA
         </h1>
         <p className="text-base leading-relaxed text-[#4B5A4F] sm:text-lg">
           {ABOUT_CONTENT.visionTitle}
@@ -73,11 +73,11 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
         <div className="lg:col-span-5">
           <MediaFrame
             src={FIELD_MEDIA.teamInclusiveVisit}
-            alt="Membres de l’équipe Green Hand Œuvre Caritative en visite solidaire auprès des enfants"
+            alt="Membres de l’équipe Fondation Green Hand coop CA en visite solidaire auprès des enfants"
             aspectRatio="9:16"
             imagePosition="top"
             figureLabel="Sur le terrain"
-            caption="L’équipe Green Hand Œuvre Caritative à l’écoute des enfants et des familles, dans un esprit d’accueil et d’inclusion."
+            caption="L’équipe Fondation Green Hand coop CA à l’écoute des enfants et des familles, dans un esprit d’accueil et d’inclusion."
           />
         </div>
       </section>
@@ -132,11 +132,11 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
               </p>
             </div>
             <MediaFrame
-              src={FIELD_MEDIA.volunteerListeningChild}
-              alt="Moment d’écoute attentive et de tendresse auprès d’une jeune enfant"
+              src={FIELD_MEDIA.toddlerHopefulPortrait}
+              alt="Portrait plein de tendresse d’un tout-petit levant les yeux vers l’objectif"
               aspectRatio="9:16"
               imagePosition="top"
-              caption="Chaque objectif commence ici : dans la douceur d’une présence sincère à hauteur d’enfant."
+              caption="Chaque objectif commence ici : dans le regard sincère et plein d’espérance d’un enfant."
             />
           </div>
 
@@ -213,7 +213,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                 {ABOUT_CONTENT.objectivesSignature}
               </p>
               <p className="mt-2 text-xs font-medium tracking-wider text-[#B45309] uppercase">
-                Green Hand Œuvre Caritative
+                Fondation Green Hand coop CA
               </p>
             </motion.div>
 

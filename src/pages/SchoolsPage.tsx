@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { motion } from 'motion/react';
 import { ArrowRight, MapPin, Users } from 'lucide-react';
 import { PageId } from '../types/greenland';
@@ -10,24 +9,7 @@ interface SchoolsPageProps {
 }
 
 export function SchoolsPage({ onNavigate }: SchoolsPageProps) {
-  const [locationFilter, setLocationFilter] = useState<string>('Toutes');
-
-  const filterOptions = [
-    'Toutes',
-    'Bafoussam',
-    'Basse',
-    'Bakassa',
-    'Souza',
-    'Miang',
-    'Orphelinat',
-  ];
-
-  const visibleSchools = SCHOOLS_DIRECTORY.filter((school) => {
-    if (locationFilter === 'Toutes') return true;
-    return school.location === locationFilter;
-  });
-
-  const totalEffectif = visibleSchools.reduce(
+  const totalEffectif = SCHOOLS_DIRECTORY.reduce(
     (sum, school) => sum + (school.reachedCount ?? 0),
     0
   );
@@ -48,7 +30,7 @@ export function SchoolsPage({ onNavigate }: SchoolsPageProps) {
 
       <header className="max-w-3xl space-y-4 pb-8">
         <p className="text-xs font-semibold tracking-wider text-[#B45309] uppercase">
-          Éducation &amp; Solidarité · 12 écoles et l’orphelinat Le Bon Berger
+          Éducation &amp; Solidarité · 14 écoles et l’orphelinat Le Bon Berger
         </p>
         <h1 className="gh-text-gradient font-serif text-4xl font-medium tracking-tight sm:text-5xl">
           Écoles et orphelinat
@@ -64,53 +46,18 @@ export function SchoolsPage({ onNavigate }: SchoolsPageProps) {
         <SchoolsCollageFrame />
       </section>
 
-      {/* Location filter with gliding gradient indicator */}
-      <div className="mt-8 flex flex-wrap items-center gap-2 border-b border-[#E5DDD0] pb-6">
-        {filterOptions.map((opt) => {
-          const isActive = locationFilter === opt;
-          return (
-            <button
-              key={opt}
-              type="button"
-              onClick={() => setLocationFilter(opt)}
-              aria-pressed={isActive}
-              className={`relative min-h-[40px] rounded-md px-4 py-2 text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-200 ${
-                isActive
-                  ? 'text-[#FDFBF7]'
-                  : 'border border-[#E5DDD0] bg-white text-[#5C564E] hover:border-[#0F4C29] hover:text-[#0F4C29]'
-              }`}
-            >
-              {isActive && (
-                <motion.span
-                  layoutId="schools-filter-pill"
-                  transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                  className="absolute inset-0 rounded-md bg-gradient-to-r from-[#0F4C29] to-[#1A6B3C] shadow-xs"
-                />
-              )}
-              <span className="relative z-10">{opt}</span>
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Dynamic text-only summary */}
-      <div className="mt-8 flex flex-col justify-between gap-3 rounded-xl border border-[#D8E5DC] bg-gradient-to-r from-[#EFF6F2] via-[#FDFBF7] to-[#FBF5E9] px-6 py-5 sm:flex-row sm:items-center">
+      {/* Clean unified text-only summary */}
+      <div className="mt-10 flex flex-col justify-between gap-3 rounded-xl border border-[#CFE0D4] bg-gradient-to-r from-[#EBF5EE] via-[#FCFDF9] to-[#FBF3DF] px-6 py-5 sm:flex-row sm:items-center">
         <div>
-          <p className="text-xs font-medium tracking-wider text-[#B45309] uppercase">
-            {locationFilter === 'Toutes'
-              ? '12 écoles et orphelinat Le Bon Berger'
-              : `Secteur : ${locationFilter}`}
+          <p className="text-xs font-semibold tracking-wider text-[#B45309] uppercase">
+            Bilan global
           </p>
-          <p className="mt-1 font-serif text-xl font-medium text-[#1A1816] sm:text-2xl">
-            {locationFilter === 'Toutes'
-              ? '12 écoles et 1 orphelinat (Le Bon Berger)'
-              : `${visibleSchools.length} ${
-                  visibleSchools.length > 1 ? 'établissements' : 'établissement'
-                }`}
+          <p className="mt-1 font-serif text-xl font-medium text-[#141C16] sm:text-2xl">
+            14 écoles et 1 orphelinat (Le Bon Berger)
           </p>
         </div>
         <div className="sm:text-right">
-          <p className="text-xs font-medium tracking-wider text-[#5C564E] uppercase">
+          <p className="text-xs font-medium tracking-wider text-[#4B5A4F] uppercase">
             Effectif cumulé
           </p>
           <p className="mt-1 font-serif text-2xl font-semibold text-[#0F4C29] tabular-nums sm:text-3xl">
@@ -120,8 +67,8 @@ export function SchoolsPage({ onNavigate }: SchoolsPageProps) {
       </div>
 
       {/* Text-only institutional ledger */}
-      <div className="mt-8 divide-y divide-[#E5DDD0] overflow-hidden rounded-xl border border-[#E5DDD0] bg-gradient-to-b from-white to-[#FCFBF8] shadow-xs">
-        {visibleSchools.map((school, idx) => (
+      <div className="mt-8 divide-y divide-[#D5E1D8] overflow-hidden rounded-xl border border-[#D5E1D8] bg-gradient-to-b from-white to-[#F9FBF9] shadow-xs">
+        {SCHOOLS_DIRECTORY.map((school, idx) => (
           <motion.article
             key={school.id}
             layout

@@ -62,7 +62,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
   const mailtoHref =
     OFFICIAL_CONTACT.email && submittedData
       ? `mailto:${encodeURIComponent(OFFICIAL_CONTACT.email)}?subject=${encodeURIComponent(
-          `[Green Hand Œuvre Caritative] ${submittedData.subject}`
+          `[Fondation Green Hand coop CA] ${submittedData.subject}`
         )}&body=${encodeURIComponent(
           `Bonjour,\n\nNom : ${submittedData.fullName}\n${
             submittedData.organization ? `Organisation : ${submittedData.organization}\n` : ''
@@ -92,7 +92,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
           Contact
         </h1>
         <p className="text-base leading-relaxed text-[#4B5A4F] sm:text-lg">
-          Prenez contact avec l’équipe de Green Hand Œuvre Caritative pour toute question relative à ses œuvres caritatives, aux établissements scolaires accompagnés ou aux partenariats sociaux.
+          Prenez contact avec l’équipe de Fondation Green Hand coop CA pour toute question relative à ses œuvres caritatives, aux établissements scolaires accompagnés ou aux partenariats sociaux.
         </p>
         <div aria-hidden="true" className="gh-accent-line mt-6 h-[2px] w-28 rounded-full" />
       </header>
@@ -142,14 +142,24 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                 <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#0F4C29]" aria-hidden="true" />
                 <div>
                   <dt className="font-medium text-[#1A1816]">Téléphone</dt>
-                  <dd className="mt-0.5 text-[#5C564E]">
+                  <dd className="mt-0.5 flex flex-col gap-1 text-[#5C564E]">
                     {OFFICIAL_CONTACT.phone ? (
-                      <a
-                        href={`tel:${OFFICIAL_CONTACT.phone.replace(/\s+/g, '')}`}
-                        className="font-medium text-[#0F4C29] tabular-nums underline underline-offset-4 transition-colors hover:text-[#166534]"
-                      >
-                        {OFFICIAL_CONTACT.phone}
-                      </a>
+                      <>
+                        <a
+                          href={`tel:${OFFICIAL_CONTACT.phone.replace(/\s+/g, '')}`}
+                          className="font-medium text-[#0F4C29] tabular-nums underline underline-offset-4 transition-colors hover:text-[#166534]"
+                        >
+                          {OFFICIAL_CONTACT.phone}
+                        </a>
+                        {OFFICIAL_CONTACT.secondaryPhone && (
+                          <a
+                            href={`tel:${OFFICIAL_CONTACT.secondaryPhone.replace(/\s+/g, '')}`}
+                            className="font-medium text-[#0F4C29] tabular-nums underline underline-offset-4 transition-colors hover:text-[#166534]"
+                          >
+                            {OFFICIAL_CONTACT.secondaryPhone}
+                          </a>
+                        )}
+                      </>
                     ) : (
                       'Numéro officiel à compléter ultérieurement'
                     )}

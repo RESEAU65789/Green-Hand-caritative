@@ -3,6 +3,7 @@ import { AnimatePresence, motion, useScroll, useSpring } from 'motion/react';
 import { Mail, MapPin, Menu, Phone, X } from 'lucide-react';
 import { PageId } from '../types/greenland';
 import { OFFICIAL_CONTACT, SITE_IDENTITY } from '../data/greenlandContent';
+import { SiteBackgroundMotifs } from './SiteBackgroundMotifs';
 
 interface SiteChromeProps {
   currentPage: PageId;
@@ -19,7 +20,7 @@ const HEADER_LINKS: { id: PageId; label: string }[] = [
 
 const FULL_NAV_LINKS: { id: PageId; label: string }[] = [
   { id: 'accueil', label: 'Accueil' },
-  { id: 'a-propos', label: 'À propos de Green Hand Œuvre Caritative' },
+  { id: 'a-propos', label: 'À propos de Fondation Green Hand coop CA' },
   { id: 'actions', label: 'Nos actions caritatives' },
   { id: 'ecoles', label: 'Écoles et orphelinat' },
   { id: 'galerie', label: 'Galerie' },
@@ -41,7 +42,8 @@ export function SiteChrome({ currentPage, onNavigate, children }: SiteChromeProp
   };
 
   return (
-    <div className="flex min-h-screen flex-col text-[#141C16]">
+    <div className="relative flex min-h-screen flex-col text-[#141C16]">
+      <SiteBackgroundMotifs />
       {/* Strict 3-zone Top Bar Contract */}
       <header className="sticky top-0 z-40 border-b border-[#D5E1D8]/80 bg-[#FCFBF7]/88 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-8 px-6">
@@ -52,7 +54,7 @@ export function SiteChrome({ currentPage, onNavigate, children }: SiteChromeProp
               e.preventDefault();
               handleSelectPage('accueil');
             }}
-            aria-label="Green Hand Œuvre Caritative — Retour à l'accueil"
+            aria-label="Fondation Green Hand coop CA — Retour à l'accueil"
             className="gh-text-gradient font-serif text-lg font-semibold tracking-tight whitespace-nowrap shrink-0 transition-opacity duration-200 hover:opacity-85 sm:text-2xl"
           >
             {SITE_IDENTITY.brandName}
@@ -175,9 +177,9 @@ export function SiteChrome({ currentPage, onNavigate, children }: SiteChromeProp
         </AnimatePresence>
       </header>
 
-      <main className="flex-1">{children}</main>
+      <main className="relative z-10 flex-1">{children}</main>
 
-      <footer className="relative overflow-hidden bg-gradient-to-br from-[#051D10] via-[#0B3A20] to-[#135E34] text-[#FCFBF7]">
+      <footer className="relative z-10 overflow-hidden bg-gradient-to-br from-[#051D10] via-[#0B3A20] to-[#135E34] text-[#FCFBF7]">
         <div aria-hidden="true" className="gh-accent-line h-[3px] w-full" />
         <div
           aria-hidden="true"
@@ -244,6 +246,15 @@ export function SiteChrome({ currentPage, onNavigate, children }: SiteChromeProp
                     <span>{OFFICIAL_CONTACT.phone}</span>
                   </a>
                 )}
+                {OFFICIAL_CONTACT.secondaryPhone && (
+                  <a
+                    href={`tel:${OFFICIAL_CONTACT.secondaryPhone.replace(/\s+/g, '')}`}
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-[#FCFBF7] tabular-nums transition-colors hover:text-[#F6D57A]"
+                  >
+                    <Phone className="h-4 w-4 shrink-0 text-[#F6D57A]" aria-hidden="true" />
+                    <span>{OFFICIAL_CONTACT.secondaryPhone}</span>
+                  </a>
+                )}
                 {OFFICIAL_CONTACT.email && (
                   <a
                     href={`mailto:${OFFICIAL_CONTACT.email}`}
@@ -267,8 +278,8 @@ export function SiteChrome({ currentPage, onNavigate, children }: SiteChromeProp
           </div>
 
           <div className="mt-12 flex flex-col gap-2 border-t border-white/15 pt-6 text-xs text-[#D6E6DA]/78 sm:flex-row sm:items-center sm:justify-between">
-            <p>© {new Date().getFullYear()} Green Hand Œuvre Caritative — Solidarité et éducation.</p>
-            <p>Action sociale de terrain · 12 écoles et orphelinat Le Bon Berger.</p>
+            <p>© {new Date().getFullYear()} Fondation Green Hand coop CA — Solidarité et éducation.</p>
+            <p>Action sociale de terrain · 14 écoles et orphelinat Le Bon Berger.</p>
           </div>
         </div>
       </footer>

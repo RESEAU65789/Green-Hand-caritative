@@ -8,7 +8,7 @@ import {
 } from '../types/greenland';
 
 /**
- * FICHIER CENTRAL DE CONTENU — Green Hand Œuvre Caritative
+ * FICHIER CENTRAL DE CONTENU — Fondation Green Hand coop CA
  */
 
 export const FIELD_MEDIA = {
@@ -23,7 +23,6 @@ export const FIELD_MEDIA = {
   // Lot 2
   welcomeSpeechVideo: '/assets/aistudio/VID-20261215-WA0033_1a4e867e.mp4',
   teamWarmSelfie: '/assets/aistudio/IMG-20261215-WA0017_8f5fedd9.jpg',
-  volunteerListeningChild: '/assets/aistudio/IMG-20261215-WA0021_8695a704.jpg',
   orphanageChildrenGroup: '/assets/aistudio/IMG-20261215-WA0034_1__75de1b4b.jpg',
   schoolLeadersGroup: '/assets/aistudio/IMG-20261215-WA0057_ac655cf3.jpg',
   yellowUniformCourtyard: '/assets/aistudio/IMG-20261215-WA0065_47f676be.jpg',
@@ -31,29 +30,32 @@ export const FIELD_MEDIA = {
   ruralSchoolGiftsRaised: '/assets/aistudio/IMG-20261215-WA0072_53c330cf.jpg',
   cheerfulBannersCourtyard: '/assets/aistudio/IMG-20261215-WA0084_6d1369c3.jpg',
   // Lot 3
-  preschoolMerciVideo: '/assets/aistudio/VID-20261120-WA0081_efe5822c.mp4',
+  preschoolMerciVideo: '/assets/aistudio/VID-20261215-WA0090_4ffa725f.mp4',
   toddlerHopefulPortrait: '/assets/aistudio/IMG-20261222-WA0012_21f7c333.jpg',
   birthdayCakeCelebration: '/assets/aistudio/IMG-20261215-WA0044_55a3fdd3.jpg',
   palmTreesBlueUniforms: '/assets/aistudio/IMG-20261120-WA0078_1__cb4766e8.jpg',
   pinkUniformsCourtyard: '/assets/aistudio/IMG-20261120-WA0074_3fa771de.jpg',
+  // Lot 4
+  preschoolPinkBagsClassroom: '/assets/aistudio/IMG-20261120-WA0041_1d8062d0.jpg',
+  yellowUniformLeadersSmile: '/assets/aistudio/IMG-20261215-WA0070_ef3ac579.jpg',
 } as const;
 
 export const SITE_IDENTITY = {
-  brandName: 'Green Hand Œuvre Caritative',
+  brandName: 'Fondation Green Hand coop CA',
   subtitle: 'Œuvres caritatives, solidarité et soutien à l’éducation',
   heroHeadline: 'Parce que chaque enfant mérite de se sentir entouré',
   heroLead:
-    'Derrière chaque visite de Green Hand Œuvre Caritative, il y a une main tendue, une écoute vraie et ces éclats de rire d’enfants qui transforment à jamais ceux qui les partagent.',
+    'Derrière chaque visite de Fondation Green Hand coop CA, il y a une main tendue, une écoute vraie et ces éclats de rire d’enfants qui transforment à jamais ceux qui les partagent.',
   missionStatement:
     'Prendre le temps d’écouter un enfant, encourager toute une classe et rappeler à chacun qu’il n’est pas seul : telle est la promesse de cœur qui guide chacun de nos pas.',
   independenceNote:
-    'Site institutionnel consacré exclusivement aux œuvres caritatives, aux actions sociales et aux initiatives éducatives de Green Hand Œuvre Caritative.',
+    'Site institutionnel consacré exclusivement aux œuvres caritatives, aux actions sociales et aux initiatives éducatives de Fondation Green Hand coop CA.',
 } as const;
 
 export const REACH_SUMMARY = {
   monthlySummary:
-    'Retrouvez les 12 écoles et l’orphelinat Le Bon Berger visités à Bafoussam, Basse, Bakassa, Souza et Miang, représentant un effectif cumulé de 1 583 enfants et élèves.',
-  featuredRegions: 'Bafoussam · Basse · Bakassa · Souza · Miang',
+    'Retrouvez les 14 écoles et l’orphelinat Le Bon Berger visités à Bafoussam, Basse, Bakassa et Souza, représentant un effectif cumulé de 1 963 enfants et élèves.',
+  featuredRegions: 'Bafoussam · Basse · Bakassa · Souza',
 } as const;
 
 export const ABOUT_CONTENT = {
@@ -91,15 +93,15 @@ export const ABOUT_CONTENT = {
   objectivesIntro:
     'Pas de promesses abstraites ni de grands slogans : chacun de nos objectifs est né d’un regard croisé, d’une cour d’école habitée et de la volonté de rester fidèles à ce que nous vivons sur le terrain.',
   objectivesSignature:
-    'Parce que chez Green Hand Œuvre Caritative, chaque objectif porte d’abord le visage et le prénom d’un enfant.',
+    'Parce que chez Fondation Green Hand coop CA, chaque objectif porte d’abord le visage et le prénom d’un enfant.',
   objectives: [
     {
       index: '01',
       focusLabel: 'Fidélité & présence',
-      horizon: 'Bafoussam · Basse · Bakassa · Souza · Miang',
+      horizon: 'Bafoussam · Basse · Bakassa · Souza',
       title: 'Revenir, là où un visage nous attend déjà',
       description:
-        'Green Hand Œuvre Caritative ne veut pas être le simple passage d’un matin. Nous choisissons de revenir dans les écoles et à l’orphelinat Le Bon Berger où des liens sincères sont nés, afin que chaque enfant et chaque famille sentent qu’une main tendue reste fidèle dans le temps.',
+        'Fondation Green Hand coop CA ne veut pas être le simple passage d’un matin. Nous choisissons de revenir dans les écoles et à l’orphelinat Le Bon Berger où des liens sincères sont nés, afin que chaque enfant et chaque famille sentent qu’une main tendue reste fidèle dans le temps.',
       promise: 'Transformer chaque première rencontre en lien durable.',
       iconKey: 'heartHandshake',
     },
@@ -262,15 +264,24 @@ export const SCHOOLS_DIRECTORY: SchoolEntry[] = [
   {
     id: 'ecole-basse-2',
     index: '06',
-    name: 'École de Basse 2',
+    name: 'École publique de Basse 2',
     location: 'Basse',
-    typeLabel: 'École primaire',
-    reachedCount: 188,
+    typeLabel: 'École publique',
+    reachedCount: 185,
+    reachedUnit: 'élèves touchés',
+  },
+  {
+    id: 'ecole-eec-basse',
+    index: '07',
+    name: 'École EEC de Basse',
+    location: 'Basse',
+    typeLabel: 'Établissement scolaire',
+    reachedCount: 84,
     reachedUnit: 'élèves touchés',
   },
   {
     id: 'ecole-publique-bakassa-1',
-    index: '07',
+    index: '08',
     name: 'École publique de Bakassa 1',
     location: 'Bakassa',
     typeLabel: 'École publique',
@@ -279,7 +290,7 @@ export const SCHOOLS_DIRECTORY: SchoolEntry[] = [
   },
   {
     id: 'ecole-mission-catholique-bakassa',
-    index: '08',
+    index: '09',
     name: 'École mission catholique de Bakassa',
     location: 'Bakassa',
     typeLabel: 'École confessionnelle',
@@ -288,7 +299,7 @@ export const SCHOOLS_DIRECTORY: SchoolEntry[] = [
   },
   {
     id: 'lycee-bilingue-bakassa',
-    index: '09',
+    index: '10',
     name: 'Lycée bilingue de Bakassa',
     location: 'Bakassa',
     typeLabel: 'Lycée bilingue',
@@ -297,7 +308,7 @@ export const SCHOOLS_DIRECTORY: SchoolEntry[] = [
   },
   {
     id: 'ecole-maternelle-souza',
-    index: '10',
+    index: '11',
     name: 'École maternelle de Souza',
     location: 'Souza',
     typeLabel: 'École maternelle',
@@ -306,16 +317,16 @@ export const SCHOOLS_DIRECTORY: SchoolEntry[] = [
   },
   {
     id: 'ecole-publique-souza-groupe-1',
-    index: '11',
+    index: '12',
     name: 'École publique de Souza Groupe 1',
     location: 'Souza',
     typeLabel: 'École publique',
-    reachedCount: 234,
+    reachedCount: 313,
     reachedUnit: 'élèves touchés',
   },
   {
     id: 'ecole-publique-souza-groupe-2',
-    index: '12',
+    index: '13',
     name: 'École publique de Souza Groupe 2',
     location: 'Souza',
     typeLabel: 'École publique',
@@ -323,10 +334,19 @@ export const SCHOOLS_DIRECTORY: SchoolEntry[] = [
     reachedUnit: 'élèves touchés',
   },
   {
+    id: 'ecole-plein-evangile-souza',
+    index: '14',
+    name: 'École du Plein Évangile',
+    location: 'Souza',
+    typeLabel: 'Établissement scolaire',
+    reachedCount: 220,
+    reachedUnit: 'élèves touchés',
+  },
+  {
     id: 'ecole-miang',
-    index: '13',
+    index: '15',
     name: 'École de Miang',
-    location: 'Miang',
+    location: 'Souza',
     typeLabel: 'Établissement scolaire',
     reachedCount: 68,
     reachedUnit: 'élèves touchés',
@@ -343,7 +363,7 @@ export interface SchoolOverviewPhoto {
 export const SCHOOL_OVERVIEW_PHOTOS: SchoolOverviewPhoto[] = [
   {
     url: FIELD_MEDIA.palmTreesBlueUniforms,
-    alt: 'Élèves en uniforme bleu réunis sous les palmiers avec l’équipe Green Hand Œuvre Caritative',
+    alt: 'Élèves en uniforme bleu réunis sous les palmiers avec l’équipe Fondation Green Hand coop CA',
     orientation: 'landscape',
     position: 'top',
   },
@@ -429,12 +449,12 @@ export const GALLERY_SLOTS: GalleryItem[] = [
     figureNumber: 'Vidéo 03',
     category: 'video',
     categoryLabel: 'Vidéo terrain',
-    title: '« Merci Green Hand ! » — La joie des tout-petits',
+    title: 'La remise en maternelle — Chaque enfant compte',
     caption:
-      'Des dizaines de tout-petits en uniforme bleu et jaune crient leur merci en chœur, entourés de leurs encadrantes, de la direction et de l’équipe sur place.',
+      'De table en table, l’équipe remet personnellement un présent à chaque tout-petit de la classe, y compris un enfant en fauteuil roulant, dans un moment chaleureux ponctué de « Merci ! » en chœur.',
     mediaType: 'video',
     mediaUrl: FIELD_MEDIA.preschoolMerciVideo,
-    posterUrl: FIELD_MEDIA.pinkUniformsCourtyard,
+    posterUrl: FIELD_MEDIA.preschoolPinkBagsClassroom,
     aspectRatio: '9:16',
   },
   {
@@ -490,21 +510,8 @@ export const GALLERY_SLOTS: GalleryItem[] = [
     imagePosition: 'top',
   },
   {
-    id: 'gal-ecoute-douceur',
-    figureNumber: 'Photo 05',
-    category: 'equipe',
-    categoryLabel: 'Proximité & Écoute',
-    title: 'Un moment de calme, blottie contre une présence bienveillante',
-    caption:
-      'Quand les grands discours s’effacent devant la simple douceur d’écouter et de rassurer une toute petite fille.',
-    mediaType: 'image',
-    mediaUrl: FIELD_MEDIA.volunteerListeningChild,
-    aspectRatio: '9:16',
-    imagePosition: 'top',
-  },
-  {
     id: 'gal-selfie-equipe',
-    figureNumber: 'Photo 06',
+    figureNumber: 'Photo 05',
     category: 'equipe',
     categoryLabel: 'Solidarité & Équipe',
     title: 'La chaleur d’un sourire partagé',
@@ -517,7 +524,7 @@ export const GALLERY_SLOTS: GalleryItem[] = [
   },
   {
     id: 'gal-responsables-ecole',
-    figureNumber: 'Photo 07',
+    figureNumber: 'Photo 06',
     category: 'equipe',
     categoryLabel: 'Solidarité & Équipe',
     title: 'Main dans la main avec ceux qui veillent sur les élèves',
@@ -530,7 +537,7 @@ export const GALLERY_SLOTS: GalleryItem[] = [
   },
   {
     id: 'gal-face-eleves',
-    figureNumber: 'Photo 08',
+    figureNumber: 'Photo 07',
     category: 'ecoles',
     categoryLabel: 'Rencontres scolaires',
     title: 'L’émotion d’être attendus dans la cour d’école',
@@ -543,7 +550,7 @@ export const GALLERY_SLOTS: GalleryItem[] = [
   },
   {
     id: 'gal-arbres-joie',
-    figureNumber: 'Photo 09',
+    figureNumber: 'Photo 08',
     category: 'distributions',
     categoryLabel: 'Distributions & Joie',
     title: 'Sous les manguiers, une marée de sourires',
@@ -556,7 +563,7 @@ export const GALLERY_SLOTS: GalleryItem[] = [
   },
   {
     id: 'gal-cour-groupe',
-    figureNumber: 'Photo 10',
+    figureNumber: 'Photo 09',
     category: 'ecoles',
     categoryLabel: 'Rencontres scolaires',
     title: 'Une grande famille réunie devant les classes',
@@ -569,7 +576,7 @@ export const GALLERY_SLOTS: GalleryItem[] = [
   },
   {
     id: 'gal-classe-sourire',
-    figureNumber: 'Photo 11',
+    figureNumber: 'Photo 10',
     category: 'distributions',
     categoryLabel: 'Distributions & Joie',
     title: 'Des yeux qui brillent en salle de classe',
@@ -582,7 +589,7 @@ export const GALLERY_SLOTS: GalleryItem[] = [
   },
   {
     id: 'gal-eleves-cour',
-    figureNumber: 'Photo 12',
+    figureNumber: 'Photo 11',
     category: 'ecoles',
     categoryLabel: 'Rencontres scolaires',
     title: 'Visages d’enfance devant leur école',
@@ -595,7 +602,7 @@ export const GALLERY_SLOTS: GalleryItem[] = [
   },
   {
     id: 'gal-plein-air-mains',
-    figureNumber: 'Photo 13',
+    figureNumber: 'Photo 12',
     category: 'distributions',
     categoryLabel: 'Distributions & Joie',
     title: 'Des dizaines de mains levées vers l’avenir',
@@ -608,7 +615,7 @@ export const GALLERY_SLOTS: GalleryItem[] = [
   },
   {
     id: 'gal-equipe-inclusion',
-    figureNumber: 'Photo 14',
+    figureNumber: 'Photo 13',
     category: 'equipe',
     categoryLabel: 'Dignité & Inclusion',
     title: 'Ne laisser aucun enfant en marge',
@@ -621,12 +628,12 @@ export const GALLERY_SLOTS: GalleryItem[] = [
   },
   {
     id: 'gal-palmiers-bleus',
-    figureNumber: 'Photo 15',
+    figureNumber: 'Photo 14',
     category: 'ecoles',
     categoryLabel: 'Rencontres scolaires',
     title: 'Sous les palmiers, un moment d’unité avec les élèves',
     caption:
-      'Élèves en uniforme bleu, responsable local et équipe Green Hand Œuvre Caritative réunis devant les collines verdoyantes.',
+      'Élèves en uniforme bleu, responsable local et équipe Fondation Green Hand coop CA réunis devant les collines verdoyantes.',
     mediaType: 'image',
     mediaUrl: FIELD_MEDIA.palmTreesBlueUniforms,
     aspectRatio: '4:3',
@@ -634,7 +641,7 @@ export const GALLERY_SLOTS: GalleryItem[] = [
   },
   {
     id: 'gal-uniformes-roses',
-    figureNumber: 'Photo 16',
+    figureNumber: 'Photo 15',
     category: 'ecoles',
     categoryLabel: 'Rencontres scolaires',
     title: 'Des regards curieux et chaleureux dans la cour',
@@ -647,7 +654,7 @@ export const GALLERY_SLOTS: GalleryItem[] = [
   },
   {
     id: 'gal-gateau-partage',
-    figureNumber: 'Photo 17',
+    figureNumber: 'Photo 16',
     category: 'distributions',
     categoryLabel: 'Distributions & Joie',
     title: 'Un gâteau et des rires partagés ensemble',
@@ -660,7 +667,7 @@ export const GALLERY_SLOTS: GalleryItem[] = [
   },
   {
     id: 'gal-regard-tout-petit',
-    figureNumber: 'Photo 18',
+    figureNumber: 'Photo 17',
     category: 'equipe',
     categoryLabel: 'Proximité & Écoute',
     title: 'La lumière dans les yeux d’un tout-petit',
@@ -671,14 +678,41 @@ export const GALLERY_SLOTS: GalleryItem[] = [
     aspectRatio: '9:16',
     imagePosition: 'top',
   },
+  {
+    id: 'gal-maternelle-sachets-roses',
+    figureNumber: 'Photo 18',
+    category: 'distributions',
+    categoryLabel: 'Distributions & Joie',
+    title: 'Mains levées et grands sourires en maternelle',
+    caption:
+      'Les tout-petits lèvent fièrement leurs sachets roses « Thank You » depuis leurs tables de classe, dans une vague de joie spontanée.',
+    mediaType: 'image',
+    mediaUrl: FIELD_MEDIA.preschoolPinkBagsClassroom,
+    aspectRatio: '9:16',
+    imagePosition: 'top',
+  },
+  {
+    id: 'gal-equipe-eleves-jaunes',
+    figureNumber: 'Photo 19',
+    category: 'equipe',
+    categoryLabel: 'Solidarité & Équipe',
+    title: 'Sourires partagés avec la direction et les élèves',
+    caption:
+      'L’équipe Fondation Green Hand coop CA et les encadrants locaux réunis devant une cour d’élèves en uniforme jaune et vert brandissant leurs présents.',
+    mediaType: 'image',
+    mediaUrl: FIELD_MEDIA.yellowUniformLeadersSmile,
+    aspectRatio: '16:9',
+    imagePosition: 'top',
+  },
 ];
 
 export const OFFICIAL_CONTACT: OfficialContactInfo = {
-  organizationName: 'Green Hand Œuvre Caritative',
+  organizationName: 'Fondation Green Hand coop CA',
   addressLabel: 'Douala, Cameroun',
   email: 'contact@greenhandcoopca.com',
   phone: '681 91 37 21',
+  secondaryPhone: '693 49 72 01',
   hoursLabel: 'De 8h à 17h',
   socialNote:
-    'Les liens vers les canaux de communication officiels de Green Hand Œuvre Caritative seront ajoutés dès leur validation.',
+    'Les liens vers les canaux de communication officiels de Fondation Green Hand coop CA seront ajoutés dès leur validation.',
 };

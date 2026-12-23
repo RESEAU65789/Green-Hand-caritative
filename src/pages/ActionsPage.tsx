@@ -47,7 +47,7 @@ export function ActionsPage({ onNavigate }: ActionsPageProps) {
           Nos actions caritatives
         </h1>
         <p className="text-base leading-relaxed text-[#4B5A4F] sm:text-lg">
-          Découvrez comment Green Hand Œuvre Caritative agit directement auprès des 12 écoles, de l’orphelinat Le Bon Berger et des élèves par des visites fraternelles et des remises solidaires.
+          Découvrez comment Fondation Green Hand coop CA agit directement auprès des 14 écoles, de l’orphelinat Le Bon Berger et des élèves par des visites fraternelles et des remises solidaires.
         </p>
         <div aria-hidden="true" className="gh-accent-line mt-6 h-[2px] w-28 rounded-full" />
       </header>
@@ -131,7 +131,7 @@ export function ActionsPage({ onNavigate }: ActionsPageProps) {
             Partager un élan de solidarité avec nous
           </h2>
           <p className="max-w-2xl text-sm leading-relaxed text-[#5C564E]">
-            Pour poser une question ou échanger avec l’équipe de Green Hand Œuvre Caritative au sujet de nos initiatives éducatives et sociales, écrivez-nous directement.
+            Pour poser une question ou échanger avec l’équipe de Fondation Green Hand coop CA au sujet de nos initiatives éducatives et sociales, écrivez-nous directement.
           </p>
         </div>
         <motion.button
